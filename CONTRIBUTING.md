@@ -1,6 +1,6 @@
 # Contributing
 
-This repository connects NV-diamond spectrum simulation, field estimators, and kit control. The [results index](docs/results-index.md) records measured kit tests and synthetic evaluations. Jason directed coding agents and checked claims with local critics. Start with a small, reviewable change and use the links below.
+This repository connects NV-diamond spectrum simulation, field estimators, and kit control. The [results index](docs/results-index.md) records measured kit tests and synthetic evaluations. Jason built the repository using LLMs and checked claims with local critics. Start with a small, reviewable change and use the links below.
 
 Reproduction reports should name the data and execution target. The [reviewer guide](docs/start-here-reviewers.md) separates the evidence types.
 

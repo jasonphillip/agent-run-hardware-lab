@@ -4,7 +4,7 @@ Three synthetic quantum workloads ran on a PolarFire SoC development kit on Octo
 In that initial run, CUDA-Q checked representative quantum evolutions and circuits on an NVIDIA GB10 workstation.
 The CPU generated those full datasets. Small classical inference cores then processed frozen records in FPGA fabric.
 
-Jason directed coding agents through these experiments and used local critics to check written claims. The [main project](../../README.md) links the board and verification reports. Each experiment has its own inputs, failure records and acceptance checks.
+Jason built these experiments using LLMs and checked written claims with local critics. The [main project](../../README.md) links the board and verification reports. Each experiment has its own inputs, failure records and acceptance checks.
 
 ## Continuation: complete CUDA-Q generation and measured readout
 

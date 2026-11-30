@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [Reproduce saved evidence](reproduce-evidence.md)
 
-The kit watchdog tripped at a median 2.000 ms over 120 trips with replayed input. The kit-resident loop completed an 8.01-hour soak at 3,319 Hz. Jason directed coding agents and used local critics to check claims. The table links every result to its report and keeps each Limit entry.
+The kit watchdog tripped at a median 2.000 ms over 120 trips with replayed input. The kit-resident loop completed an 8.01-hour soak at 3,319 Hz. Jason built the repository using LLMs and checked claims with local critics. The table links every result to its report and keeps each Limit entry.
 
 ## Detailed results
 

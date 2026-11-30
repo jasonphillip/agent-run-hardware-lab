@@ -1,6 +1,6 @@
 # Second opinions: where another model caught a mistake
 
-I directed coding agents from written plans and asked other models to check selected math, plans, and claims. The [case study](case-study.md) connects those reviews to the build and its measured results.
+I built the project from written plans using LLMs and asked other models to check selected math, plans, and claims. The [case study](case-study.md) connects those reviews to the build and its measured results.
 
 - Gemini Deep Think for math and physics, where it was the strongest model I had at the time.
 - ChatGPT Pro to review a plan or a patch that another model had written.

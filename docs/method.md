@@ -1,6 +1,6 @@
 # Method and tooling
 
-I directed coding agents from vendor manuals and grounded Q&A to simulation, synthesis, and kit checks. I wrote the claims about those results; local language-model critics checked them against the repository evidence. The kit watchdog measurement reached a median 2.000 ms over 120 trips with replayed input ([results](results-index.md)).
+I built this repository using LLMs, from vendor manuals and grounded Q&A to simulation, synthesis, and kit checks. I wrote the claims about those results; local language-model critics checked them against the repository evidence. The kit watchdog measurement reached a median 2.000 ms over 120 trips with replayed input ([results](results-index.md)).
 
 ## Workflow
 
@@ -75,7 +75,7 @@ The pipeline is in [orchestrator/pipeline](../orchestrator/pipeline/README.md). 
 
 The roles (a planning project, an orchestrator session, one worker session per repository, and second-opinion models) are in the [case study](case-study.md#tools-and-roles). The table there is the reference, so I do not repeat it.
 
-Who decided what is in the [case study](case-study.md). I set the plan, wrote the specs and reviewed the results. The agents wrote most of the code.
+Who decided what is in the [case study](case-study.md). I set the plan, wrote the specs and reviewed the results. I used LLMs to write most of the code.
 
 ## How the agents kept context
 

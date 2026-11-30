@@ -1,6 +1,6 @@
 # odmr-vector-tracking
 
-This worker tests learned association of NV-diamond ODMR resonances through frequency-space crossings. A registered comparison on two sealed synthetic sets selected classical exact inversion as the reference under realistic conditions ([protocol](docs/comparison_study_protocol_2026-10.md)). Jason directed the coding agents and checked written claims with local critics. The worker uses [`nv-sensor-sim`](../nv-sensor-sim/README.md) time-series datasets and publishes FP32 evaluations in [`docs/`](docs/).
+This worker tests learned association of NV-diamond ODMR resonances through frequency-space crossings. A registered comparison on two sealed synthetic sets selected classical exact inversion as the reference under realistic conditions ([protocol](docs/comparison_study_protocol_2026-10.md)). Jason built this worker using LLMs and checked written claims with local critics. The worker uses [`nv-sensor-sim`](../nv-sensor-sim/README.md) time-series datasets and publishes FP32 evaluations in [`docs/`](docs/).
 
 ## The problem in one paragraph
 

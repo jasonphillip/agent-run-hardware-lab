@@ -1,6 +1,6 @@
 # NV Sensor Sim
 
-NV-diamond ODMR simulator for labelled synthetic spectra with configurable noise and dataset manifests. Its deployed scalar dataset recipe was reproduced byte for byte, as recorded in the [synthetic-data walkthrough](../../docs/synthetic-data.md). Jason directed the coding agents and checked written claims with local critics. This worker supplies data to the [scalar models](../odmr-edge-ml/README.md) and [vector tracker](../odmr-vector-tracking/README.md).
+NV-diamond ODMR simulator for labelled synthetic spectra with configurable noise and dataset manifests. Its deployed scalar dataset recipe was reproduced byte for byte, as recorded in the [synthetic-data walkthrough](../../docs/synthetic-data.md). Jason built the simulator using LLMs and checked written claims with local critics. This worker supplies data to the [scalar models](../odmr-edge-ml/README.md) and [vector tracker](../odmr-vector-tracking/README.md).
 
 ## Where this fits
 

@@ -1,6 +1,6 @@
 # FPGA Demo Dashboard
 
-This offline Mac/Linux dashboard controls the PolarFire SoC Icicle Kit (MPFS250T + CoreVectorBlox V250) over SSH. LIVE mode shows the kit controller with replayed synthetic input; DRY-RUN mode generates values from a software model. Jason directed coding agents and checked written claims with local critics. The [FPGA controller](../../workers/polarfire-hybrid-control/README.md) and [project overview](../../README.md) link the measurements and build path.
+This offline Mac/Linux dashboard controls the PolarFire SoC Icicle Kit (MPFS250T + CoreVectorBlox V250) over SSH. LIVE mode shows the kit controller with replayed synthetic input; DRY-RUN mode generates values from a software model. Jason built the dashboard using LLMs and checked written claims with local critics. The [FPGA controller](../../workers/polarfire-hybrid-control/README.md) and [project overview](../../README.md) link the measurements and build path.
 
 The default DRY-RUN mode produces every displayed value, including PASS and LIVE badges, from a software model. Design notes and the implementation plan are retained in a private planning folder.
 

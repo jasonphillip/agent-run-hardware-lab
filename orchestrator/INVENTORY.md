@@ -6,7 +6,7 @@
 
 ---
 
-> **Snapshot note (added 2026-10-14).** This inventory records the repository state as reconstructed on 2026-07-01 and is unchanged below. Later work supersedes several of its lines: the watchdog trip time was measured on silicon (median 2.000 ms over 120 trips, 2026-07-01) and the fallback to plain PID was tested on the kit (2026-10-09); the deployed INT8 model ran on the kit on 2026-10-14 with its output bit-exact to the INT8 TFLite on 512 held-out synthetic spectra; the dataset recipe was committed and reproduced byte for byte. Where this document and a later measurement disagree, the measurement wins. Current state: the repository README, section "What is shown, and what is not", and the case study's "Results and limits".
+> **Snapshot note (added 2026-10-14).** This inventory records the repository state as reconstructed on 2026-07-01 and is unchanged below. Later work supersedes several of its lines: the watchdog trip time was measured on silicon (median 2.000 ms over 120 trips, 2026-07-01) and the fallback to plain PID was tested on the kit (2026-10-09); the deployed INT8 model ran on the kit on 2026-10-14 with its output bit-exact to the INT8 TFLite on 512 held-out synthetic spectra; the dataset recipe was committed and reproduced byte for byte. Where this document and a later measurement disagree, the measurement wins. Current state: the repository README, section "Representative results", and the case study's "Results and limits".
 
 ## 0. How to read this document
 
@@ -47,7 +47,7 @@ A hybrid PID + neural-network controller **is genuinely running on production Po
 | **polarfire-hybrid-control** | `bringup/2026-06-17-two-slot-pid` / `cde1e4e` / 2026-06-19 (+53 uncommitted, 2026-06-21) | Hybrid PID + NN control on PolarFire SoC (SmartHLS + CoreVectorBlox) | Hybrid datapath demonstrated on production silicon, host-paced with injected error; not real-time closed-loop |
 | **odmr-edge-ml** | `feature/op-set-check-and-fcnnv2-docstring` / `ac840a1` / 2026-05-17 (working tree dirty) | Edge ML: synthetic spectrum → scalar ΔB residual, INT8 for V250 | 139/139 unit tests pass; deployed model = ~5% relative MAE gain on synthetic data; not lab-validated |
 | **nv-sensor-sim** | `feat/sequence-generator` / `6ad3be5` / 2026-06-30 | NV-diamond CW-ODMR physics simulator + dataset generator | 110 tests pass (internal self-consistency); **never validated against a measured spectrum** |
-| **odmr-vector-tracking** | `increment-1-foundation` / `840eb0e` / 2026-06-30 | NEW: learned tracker to hold NV line identity through frequency crossings | 2 days old; classical baseline + skeleton done; the learned model is untrained |
+| **odmr-vector-tracking** | `increment-1-foundation` / `840eb0e` / 2026-06-30 | NEW: learned tracker to hold NV line identity through frequency crossings | 2 days old; classical baseline + skeleton done; the learned model is untrained **[SUPERSEDED: trained after this date]** |
 | **tychon-verification-workbench** | `main` / `6736b16` / 2026-05-17 | LLM corpus + critic audit harness; multi-repo orchestration | Ran Stages 0–4.8, produced real audit punch-lists; ~6 weeks stale; software only |
 
 ---
@@ -86,7 +86,7 @@ A hybrid PID + neural-network controller **is genuinely running on production Po
 **What it does NOT do (all confirmed, load-bearing):**
 - **Not a real-time closed loop.** The sequence (set-gains → inject-error → pulse → read-actuator) is driven step-by-step over SSH; the **error is injected into a CSR, not sensed from a sensor**; V250 inference is run **separately**, not per-row inside the loop. There is no fabric-resident sensor→PID→actuator loop. (`docs/skeptic_qa_honest_claims.md` Q1.)
 - **No real NV sensor / no real data** anywhere in the loop.
-- **No measured end-to-end fabric latency** (§3.2), **no measured watchdog trip-time**, **no workload-driven power** (§3.4), **no formal AI-stability certificate** (§3.3).
+- **No measured end-to-end fabric latency** (§3.2), **no measured watchdog trip-time** **[SUPERSEDED: measured on 2026-07-01, median 2.000 ms over 120 trips; see Addendum 3]**, **no workload-driven power** (§3.4), **no formal AI-stability certificate** (§3.3).
 - The **PID control fabric runs at 125 MHz**, not the "200 MHz" headline (that is the V250 core clock; §3, §6).
 
 ---
@@ -160,7 +160,7 @@ A hybrid PID + neural-network controller **is genuinely running on production Po
 | V250 NN inference completes in fabric (`out[0]=-2.9506`, model `fcnn_v2_residual_dataset_a.vnnx`) | `dashboard_v250_probe_post_program.json`; `docs/rung_f_v250_on_silicon_results_2026-06-16.md` | **[HW]** |
 | Two-slot decoded CSR plane (M0 gains, M1 `pid_csr`, bit-exact) | `docs/two_slot_demo_scope_2026-06-18.md:35` | **[HW]** |
 | Live PID actuator tracks Kp·error; sector clamp saturates (2.0→1.0) | `docs/two_slot_handoff_2026-06-17.md:120`; `tools/rung_g_replay.py` | **[HW]** |
-| Watchdog register + PID-only fallback on silicon | `docs/skeptic_qa_honest_claims.md` Q1 | **[HW]** (register/behavior); trip-time **[DESIGN]** |
+| Watchdog register + PID-only fallback on silicon | `docs/skeptic_qa_honest_claims.md` Q1 | **[HW]** (register/behavior); trip-time **[DESIGN]** **[SUPERSEDED: [HW] since 2026-07-01; see Addendum 3]** |
 | RTA (clamp/slew/watchdog/bumpless/deriv-filter) C++ testbench | `hls/tb/tb_bumpless.cpp`; `make hls-test-local` → ALL TESTS PASSED (re-run 2026-07-01) | **[TB]** (software-model) |
 | Timing: two-slot r10_s29 — PID 125 MHz **+0.977 ns**, V250 200 MHz **+0.950 ns** | `libero/reports/2026-06-17-two-slot/two_slot_timing_r10_s29.rpt` (read first-hand) | **[MODEL]** (SmartTime STA); design runs on silicon **[HW]** |
 | Timing: shipped 2 ms image r13_s32 — PID **+1.006 ns**, V250 **+1.050 ns** | `libero/reports/2026-06-21-watchdog-2ms/..._timing_r13_s32.rpt` (uncommitted; read first-hand) | **[MODEL]** |
@@ -240,14 +240,14 @@ Note: TVW HEAD is 2026-05-17 — ~6 weeks stale vs the live project; its "legiti
 
 | Number | Value | Tag |
 |---|---|---|
-| Classical baseline **loses lock 16/16** at crossings | 100% | **[MODEL]** (simulated input) |
+| Classical baseline **loses lock 16/16** at crossings **[SUPERSEDED: retracted on 2026-07-01; see Addendum 2]** | 100% | **[MODEL]** (simulated input) |
 | In-collision **ID-switch error 0.811** (assoc 0.189) | 0.811 | **[MODEL]** |
 | **Dynamic range 5.01 mT @ 5.0 mT bias** | ≈bias | **[MODEL]** |
 | Never recovers in 11/16; assoc pre 1.00 → post 0.00 | — | **[MODEL]** |
 
 Caveats a reviewer must be told: input is **simulated** (`nv-sensor-sim`/SimOS `sequence_sanity_v0`), not a sensor; the numbers are **not committed** (regenerated from a gitignored artifact); **CI only enforces "≥1 of 4 mock sequences degrades,"** far weaker than "16/16."
 
-**What is NOT done.** The **learned tracker itself — the entire thesis — is an untrained skeleton with random weights**: no training loop, no loss, no optimizer, no fitted weights, no evaluation vs the baseline (`src/.../tracking/learned.py:1` docstring: *"SKELETON / INTERFACE ONLY (no training)"*). **[DESIGN]**. Deployment (Increment 3) is not started (no `exports/`, no `.tflite`, no `.vnnx`); the V250 "deployability" that passes today is a **static op-whitelist check on random-init modules**, not a compile and not silicon. **[DESIGN]**. Only the scaffold is on GitHub; the Increment-1 code lives on the internal NAS remote branch. Precision claims ("~0.35·Γ residual," "0.08% γ scatter," "~0.1% verified") are **docstring-only, no test measures them** (**[DOCS]**).
+**[SUPERSEDED: the tracker was trained after this date. Current status: [`workers/odmr-vector-tracking/README.md`](../workers/odmr-vector-tracking/README.md#status).]** **What is NOT done.** The **learned tracker itself — the entire thesis — is an untrained skeleton with random weights**: no training loop, no loss, no optimizer, no fitted weights, no evaluation vs the baseline (`src/.../tracking/learned.py:1` docstring: *"SKELETON / INTERFACE ONLY (no training)"*). **[DESIGN]**. Deployment (Increment 3) is not started (no `exports/`, no `.tflite`, no `.vnnx`); the V250 "deployability" that passes today is a **static op-whitelist check on random-init modules**, not a compile and not silicon. **[DESIGN]**. Only the scaffold is on GitHub; the Increment-1 code lives on the internal NAS remote branch. Precision claims ("~0.35·Γ residual," "0.08% γ scatter," "~0.1% verified") are **docstring-only, no test measures them** (**[DOCS]**).
 
 ---
 
@@ -259,12 +259,12 @@ Ranked by how fast a competent AFRL engineer sinks them. Lead with the honest ve
 2. **"Real-time closed-loop AI control on the FPGA."** No. It is **host-paced, error injected via CSR (not sensed), inference run separately** from the control step. There is no fabric-resident sensor→PID→actuator loop.
 3. **"~5% is the model's accuracy."** It is a **~5% *relative* MAE reduction over a weak PID-lock baseline**; the absolute residual after ML is still **~22 µT ≈ half the field**, and the model is *worse* than the baseline at easy operating points. The flashier "8.71% / 54% / 96% / bit-exact INT8" numbers belong to **abandoned or non-deployable** models/metrics.
 4. **"Bounded/certified AI."** Only **practical** clamps/slew/watchdog are demonstrated. **No formal certificate exists** — the NN-sector/Lipschitz/IQC work is *"PARTIAL research setup only, no certificate produced,"* six proof obligations are open, and the tools were never run. "Verified by the verification workbench" is unsupportable — that workbench is an LLM **document** audit whose own independence gate failed.
-5. **"Measured latency / <150 µs guarantee."** No end-to-end fabric latency exists. The on-kit numbers are **1 µs-resolution API/MMIO bounds, not fabric-internal, not closed-loop**; "<150 µs" is a **design target**. Jitter is not rigorously characterized. The watchdog **trip-time was never measured**.
+5. **"Measured latency / <150 µs guarantee."** No end-to-end fabric latency exists. The on-kit numbers are **1 µs-resolution API/MMIO bounds, not fabric-internal, not closed-loop**; "<150 µs" is a **design target**. Jitter is not rigorously characterized. The watchdog **trip-time was never measured**. **[SUPERSEDED: measured on 2026-07-01; see Addendum 3]**
 6. **"Power / SWaP margin."** The **2,664 mW headline is an acceptance target in an unexecuted plan**; the only real SmartPower run is **vectorless (not workload-driven) ≈2,623 mW**; there is **no board-measured power**. Treat 57% margin as preliminary at best.
 7. **"200 MHz timing closure."** The **PID control fabric runs at 125 MHz**; 200 MHz is the V250 core clock. Slack is positive (+0.977…+1.05 ns) but is **SmartTime STA**, the base-design headline (+0.728 ns) is **not reproducible from the current netlist**, and no seed-controlled variance was obtained.
 8. **"Utilization."** Real for the base design (~25% 4LUT / ~21% DSP) but the **shipped two-slot image has only a synthesis-survival gate note, not a full post-layout table**; committed reports carry a package-label inconsistency; external V250/V500 benchmark figures must not be mistaken for this design's.
 9. **Environmental / flight readiness.** **None.** Benchtop Icicle Kit over LAN only — no thermal, vibration, radiation, or flight testing. The "space-qualification" framing lives only in simulator noise parameters and a synthetic (uninstalled, unrun) orbit benchmark whose "96.1% ADEV" exists only in YAML comments.
-10. **The new vector-tracking capability is aspirational.** The learned through-crossing tracker — the reason the repo exists — is an **untrained random-weight skeleton**; there is zero evidence it beats the classical baseline. Present only the classical baseline (loses lock 16/16 on simulated crossings) as demonstrated.
+10. **The new vector-tracking capability is aspirational.** The learned through-crossing tracker — the reason the repo exists — is an **untrained random-weight skeleton**; there is zero evidence it beats the classical baseline. Present only the classical baseline (loses lock 16/16 on simulated crossings) as demonstrated. **[SUPERSEDED: the tracker was trained after this date, and the 16/16 figure was retracted on 2026-07-01 in Addendum 2. Current status: [`workers/odmr-vector-tracking/README.md`](../workers/odmr-vector-tracking/README.md#status).]**
 
 ### What is genuinely solid (do not under-sell)
 - A hybrid PID + **V250 neural-net** design that **programs and runs on Production MPFS250T silicon** (IDCODE-verified, two committed PROGRAM PASSes, inference completes in fabric). **[HW]**
@@ -274,7 +274,7 @@ Ranked by how fast a competent AFRL engineer sinks them. Lead with the honest ve
 - **Candid self-documentation.** The repos' own artifacts — the skeptic Q&A sheet, the cascade-saturation negative result, the PCA-FAIL memo, the "retire bit-exact INT8" note, audit-006's non-reproducibility finding — catch most of the overclaims before a reviewer does. The engineering honesty is real; the *performance/validation claims* are the weak point.
 
 ### Missing / needed before this survives sharp review
-Real NV-sensor data at the deployed regime (to make sim-to-real diagnostic) · a fabric-internal latency measurement (cycle counter or post-layout sim) · a measured watchdog trip event · workload-driven SmartPower + on-board power · at least one discharged formal proof obligation (or an honest "practical-guard-only" framing) · a committed post-layout utilization table for the shipped bitstream · commit the 2026-06-21 working-tree evidence so the record is auditable.
+Real NV-sensor data at the deployed regime (to make sim-to-real diagnostic) · a fabric-internal latency measurement (cycle counter or post-layout sim) · a measured watchdog trip event **[SUPERSEDED: done on 2026-07-01; see Addendum 3]** · workload-driven SmartPower + on-board power · at least one discharged formal proof obligation (or an honest "practical-guard-only" framing) · a committed post-layout utilization table for the shipped bitstream · commit the 2026-06-21 working-tree evidence so the record is auditable.
 
 ---
 

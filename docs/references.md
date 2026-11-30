@@ -1,6 +1,6 @@
 # Sources I grounded on
 
-I used these manuals, papers, and datasets to plan the simulator and PolarFire SoC work, then directed coding agents through the build. Local critics checked written claims against project files. The [method page](method.md) explains the source workflow, and the [results index](results-index.md) links the measured reports. Titles follow the notebook records; public sources have links where available.
+I used these manuals, papers, and datasets to plan the simulator and PolarFire SoC work, then built both using LLMs. Local critics checked written claims against project files. The [method page](method.md) explains the source workflow, and the [results index](results-index.md) links the measured reports. Titles follow the notebook records; public sources have links where available.
 
 ## Microchip PolarFire SoC and VectorBlox
 

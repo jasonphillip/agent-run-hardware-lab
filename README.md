@@ -10,7 +10,7 @@ This repository connects NV-diamond spectrum simulation, field estimation, and a
 
 On the kit, I measured a median watchdog trip time of 2.000 ms over 120 trips with replayed input. An eight-hour processor-paced V250-to-PID soak ran at 3,319 Hz on the same development kit. The [results index](docs/results-index.md) gives the conditions and evidence for each measurement.
 
-I directed coding agents across the simulator, model, controller, and review work. Local language-model critics checked written claims against the project's files. The [case study](docs/case-study.md) traces the build and the [reviewer path](docs/start-here-reviewers.md) starts with the evidence.
+I built the simulator, the models, the controller and the review system alone, using LLMs on work that is outside their training data. Local language-model critics checked written claims against the project's files. The [case study](docs/case-study.md) traces the build and the [reviewer path](docs/start-here-reviewers.md) starts with the evidence.
 
 ## Try it
 
@@ -82,7 +82,7 @@ The continuation records the thermal-detector test and CPU/GPU timings.
 
 ## How it was built
 
-Coding agents wrote most of the code from my specifications. I set the direction, relayed work between sessions, and reviewed results. The [human steering record](planning/excerpts/human-steering.md) preserves concrete interventions; [what the models could not do](planning/excerpts/what-the-models-could-not-do.md) records their limits.
+I built from scratch the whole system I use to do hard engineering with LLMs, and I used it to write most of this code. I set the direction, relayed work between sessions, and reviewed results. The [human steering record](planning/excerpts/human-steering.md) preserves concrete interventions; [what the models could not do](planning/excerpts/what-the-models-could-not-do.md) records their limits.
 
 The original three worker repositories had separate agent sessions. A planning session coordinated their inputs and outputs. I initially pasted prompts and replies between sessions; later work used file-based dispatches. A fourth worker added vector tracking. Their histories are preserved here.
 

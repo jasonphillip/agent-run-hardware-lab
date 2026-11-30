@@ -1,6 +1,6 @@
 # Agent workflow retrospective
 
-The review inventory covers 50 audit files and lists 156 numbered findings, with written action recorded for 62. I directed the coding agents and used local critics to check claims. The [case study](case-study.md#how-i-ran-it) traces that workflow; [Activity-count methodology](#activity-count-methodology) records the October 16, 2026 activity audit.
+The review inventory covers 50 audit files and lists 156 numbered findings, with written action recorded for 62. I built the repository using LLMs and used local critics to check claims. The [case study](case-study.md#how-i-ran-it) traces that workflow; [Activity-count methodology](#activity-count-methodology) records the October 16, 2026 activity audit.
 
 Sections 1 to 5 retain their original counts and tables. The [proposal crosswalk](proposal/README.md#work-extended-beyond-the-phase-i-feasibility-plan) records the later extensions.
 

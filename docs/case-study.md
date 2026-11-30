@@ -2,7 +2,7 @@
 
 Between March and October 2026 I planned and built five connected repositories for AI-assisted control of NV-diamond quantum magnetometers: a physics simulator, an edge-ML training and export pipeline, a PID plus neural-network controller on production PolarFire SoC silicon (paced by software on the SoC's processor, with replayed ODMR input), a learned vector tracker (FP32 simulation only), and a workbench that checks written claims against evidence. Claude Code and Codex wrote the code from written specs and data contracts. I ran the planning, the cross-model reviews and the claim checks, and I reviewed what came back.
 
-The PolarFire SoC kit completed a processor-paced eight-hour control-loop soak at 3,319 Hz with replayed input. The [results table](#results-and-limits) keeps its data conditions and limits. I directed coding agents across the build and checked claims with local critics. The [reviewer path](start-here-reviewers.md) links each report.
+The PolarFire SoC kit completed a processor-paced eight-hour control-loop soak at 3,319 Hz with replayed input. The [results table](#results-and-limits) keeps its data conditions and limits. I built the five repositories alone using LLMs and checked claims with local critics. The [reviewer path](start-here-reviewers.md) links each report.
 
 ## How I ran it
 

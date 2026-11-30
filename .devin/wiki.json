@@ -1,0 +1,164 @@
+{
+  "repo_notes": [
+    {
+      "content": "This repository was built by one person, Jason Phillip, using LLMs on work that is outside their training data. He also built the system that did the work. It holds written specifications, file-based hand-offs between sessions, and local language-model critics that check written claims against the project's files. Sources for what he decided and corrected are planning/excerpts/human-steering.md, docs/engineering-decisions.md, docs/method.md, and orchestrator/README.md, section \"Checking the agents as well as the report\".",
+      "author": "Jason Phillip"
+    },
+    {
+      "content": "Dates that place the work. First FPGA question on 2024-11-05. An SBIR Phase I proposal in the first week of August 2025 named a team of four, the author plus one PhD and two master's-level engineers. First Claude Code session on 2026-02-06. First program of production PolarFire SoC silicon on 2026-06-15. Watchdog trip time measured on 2026-07-01. Dispatch tool on 2026-07-10. Sources are docs/method.md, the Timeline in docs/case-study.md, and docs/proposal/README.md.",
+      "author": "Jason Phillip"
+    },
+    {
+      "content": "For the current state of a result, use README.md (Representative results), docs/results-index.md and docs/case-study.md. orchestrator/INVENTORY.md is a snapshot of the repository on 2026-07-01 with four later addenda, and a line marked SUPERSEDED there is history. archive/v0 holds the first attempts.",
+      "author": "Jason Phillip"
+    },
+    {
+      "content": "State each result with the condition the repository gives for it, such as replayed input, synthetic spectra, a sealed set or FP32 simulation.",
+      "author": "Jason Phillip"
+    }
+  ],
+  "pages": [
+    {
+      "title": "Overview",
+      "purpose": "What the repository is, what ran on the PolarFire SoC kit and under which conditions, who built it and how, and where each part lives. Sources: README.md, llms.txt, AGENTS.md, docs/case-study.md."
+    },
+    {
+      "title": "Getting Started and Reproduction",
+      "purpose": "Root Makefile targets, supported Python versions, the smoke check, the synthetic CPU benchmark, saved-evidence verification scripts and the CI workflows. Sources: README.md, docs/reproduce-evidence.md, bench/README.md, .github/workflows.",
+      "parent": "Overview"
+    },
+    {
+      "title": "Scientific Scope, Claims and Evidence Discipline",
+      "purpose": "Evidence classes, results with their conditions, registered protocols and sealed test sets, and how written claims are checked. Sources: docs/results-index.md, docs/start-here-reviewers.md, docs/case-study.md.",
+      "parent": "Overview"
+    },
+    {
+      "title": "How It Was Built",
+      "purpose": "Who built the repository and how. One person using LLMs, the specification and hand-off workflow between sessions, the verification workbench, the documented corrections of model output, the timeline from the first FPGA question to measurements on silicon, and the traditional team estimate. Sources: README.md section \"How it was built\", docs/method.md, docs/case-study.md, docs/engineering-decisions.md, docs/workflow-retrospective.md, docs/traditional-cost.md, docs/proposal/README.md, planning/excerpts/human-steering.md, planning/excerpts/what-the-models-could-not-do.md.",
+      "parent": "Overview"
+    },
+    {
+      "title": "Repository Layout and Archived v0 Prototypes",
+      "purpose": "Top-level directory tour and how the archived first attempts under archive/v0 relate to the current workers.",
+      "parent": "Overview"
+    },
+    {
+      "title": "nv-sensor-sim: Synthetic ODMR Simulation",
+      "purpose": "The NV-diamond ODMR simulator in workers/nv-sensor-sim: what it generates and how the other workers use it."
+    },
+    {
+      "title": "Physics Models, Dataset Pipelines and Manifest Contract",
+      "purpose": "Physics models and adapters, the batch dataset pipelines, configuration files and the dataset manifest contract.",
+      "parent": "nv-sensor-sim: Synthetic ODMR Simulation"
+    },
+    {
+      "title": "External Validation of the Simulator",
+      "purpose": "Comparison of simulated spectra with public measured ODMR datasets and the line-width and contrast fit. Sources: workers/nv-sensor-sim/docs/external_validation_results.md, workers/nv-sensor-sim/docs/simulator_fit_results.md.",
+      "parent": "nv-sensor-sim: Synthetic ODMR Simulation"
+    },
+    {
+      "title": "odmr-edge-ml: Scalar and Vector Edge Models",
+      "purpose": "The edge-ML worker in workers/odmr-edge-ml: models, training, export and the published evaluations."
+    },
+    {
+      "title": "Model Library, Training and ONNX/INT8 Export",
+      "purpose": "Model architectures including the cascade serving models, training loops, quantisation, and the ONNX, TFLite INT8 and VectorBlox export path.",
+      "parent": "odmr-edge-ml: Scalar and Vector Edge Models"
+    },
+    {
+      "title": "Scalar Residual Model Line",
+      "purpose": "The scalar estimation models, the constant baselines, the stress test, the repair cycle and the known-axis bias comparison.",
+      "parent": "odmr-edge-ml: Scalar and Vector Edge Models"
+    },
+    {
+      "title": "Vector Estimation Experiments",
+      "purpose": "Vector field estimation experiments and the vector development report. Sources: docs/nv_vector_development_2026-10.md and the vector documents under workers/odmr-edge-ml/docs.",
+      "parent": "odmr-edge-ml: Scalar and Vector Edge Models"
+    },
+    {
+      "title": "Gated Measured-Data Experiments and Custody",
+      "purpose": "Pilots on public measured datasets, their gates fixed before results, and data custody rules.",
+      "parent": "odmr-edge-ml: Scalar and Vector Edge Models"
+    },
+    {
+      "title": "Published Evidence Bundles and Kit Metrics",
+      "purpose": "The deployed INT8 model on the kit, the saved prediction arrays and the offline recomputation of metrics. Source: workers/odmr-edge-ml/docs/deployed_model_on_kit_2026-10.md.",
+      "parent": "odmr-edge-ml: Scalar and Vector Edge Models"
+    },
+    {
+      "title": "odmr-vector-tracking: Learned Vector Tracking",
+      "purpose": "The vector-tracking worker in workers/odmr-vector-tracking: the problem of NV resonance lines that cross in frequency, the idea of a learned tracker that keeps line identity through crossings, and the prior-art record. Sources: workers/odmr-vector-tracking/README.md, docs/design/00_problem.md, docs/references.md."
+    },
+    {
+      "title": "Tracker Model, Training and Classical Baselines",
+      "purpose": "The LearnedTracker model and its training, the classical baselines, the exact-inversion estimator and the identity decoders.",
+      "parent": "odmr-vector-tracking: Learned Vector Tracking"
+    },
+    {
+      "title": "Evaluation Metrics and Comparison Study",
+      "purpose": "The metrics, the registered comparison protocol, the sealed test sets and the study verdict. Source: workers/odmr-vector-tracking/docs/comparison_study_protocol_2026-10.md.",
+      "parent": "odmr-vector-tracking: Learned Vector Tracking"
+    },
+    {
+      "title": "Increment Program Results (1-8)",
+      "purpose": "The eight training increments, what each changed and what each measured.",
+      "parent": "odmr-vector-tracking: Learned Vector Tracking"
+    },
+    {
+      "title": "polarfire-hybrid-control: FPGA Hybrid Controller",
+      "purpose": "The PID plus neural-network controller on the PolarFire SoC Icicle Kit in workers/polarfire-hybrid-control."
+    },
+    {
+      "title": "HLS Controller and Run-Time Assurance",
+      "purpose": "The SmartHLS controller, the fabric clamp, the slew limit, the watchdog and the fallback to plain PID.",
+      "parent": "polarfire-hybrid-control: FPGA Hybrid Controller"
+    },
+    {
+      "title": "Libero SoC Build Flow and Two-Slot Design",
+      "purpose": "The Libero build scripts, the two-slot design, timing closure and parallel place and route.",
+      "parent": "polarfire-hybrid-control: FPGA Hybrid Controller"
+    },
+    {
+      "title": "Linux Firmware and VectorBlox V250 Integration",
+      "purpose": "The kit's Linux runtime loop, firmware, and the CoreVectorBlox V250 inference path.",
+      "parent": "polarfire-hybrid-control: FPGA Hybrid Controller"
+    },
+    {
+      "title": "Bring-up, Timing and Power Measurements",
+      "purpose": "Programming production silicon, the watchdog trip-time measurement, the eight-hour soak, the fallback test, and the timing and power reports.",
+      "parent": "polarfire-hybrid-control: FPGA Hybrid Controller"
+    },
+    {
+      "title": "Orchestrator: Tychon Workbench (TVW)",
+      "purpose": "The verification workbench in orchestrator/: what it checks and how it coordinates work in the worker folders. Source: orchestrator/README.md."
+    },
+    {
+      "title": "Corpus, Search and Critic Pipeline",
+      "purpose": "The corpora built from project files, hybrid search, claim extraction and the ensemble of local critic models, including the critic-independence test.",
+      "parent": "Orchestrator: Tychon Workbench (TVW)"
+    },
+    {
+      "title": "Dispatch, Agent Authorities and Daily Workflow",
+      "purpose": "File-based dispatches between sessions, ID reservation and leases, what each session may do, and the daily workflow.",
+      "parent": "Orchestrator: Tychon Workbench (TVW)"
+    },
+    {
+      "title": "Audit Record and Program Decisions",
+      "purpose": "The audit files, the design reviews, the checks on model output and the program decisions that followed. orchestrator/INVENTORY.md is a snapshot of 2026-07-01 with later addenda.",
+      "parent": "Orchestrator: Tychon Workbench (TVW)"
+    },
+    {
+      "title": "Planning and Project History",
+      "purpose": "The planning phase, the decision log, the conversation excerpts and the proposal record. Sources: planning/, docs/proposal/README.md.",
+      "parent": "Orchestrator: Tychon Workbench (TVW)"
+    },
+    {
+      "title": "Demos, Tooling and Side Experiments",
+      "purpose": "The FPGA demo dashboard in demo/fpga-demo-dashboard and the CUDA-Q and FPGA experiments in experiments/cudaq-fpga, with their evidence records."
+    },
+    {
+      "title": "Glossary",
+      "purpose": "Terms used across the repository. Source: docs/glossary.md."
+    }
+  ]
+}
