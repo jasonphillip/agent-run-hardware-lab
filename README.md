@@ -101,7 +101,6 @@ The [simulator](workers/nv-sensor-sim/), [scalar models](workers/odmr-edge-ml/),
 | Plan a meaningful next study or contribute | [Next sensing study](docs/next-sensing-study.md), [contribution guide](CONTRIBUTING.md), [Discussions](https://github.com/jasonphillip/agent-run-hardware-lab/discussions) |
 | Learn the physics or read it as an agent | [Primer](docs/primer.md), [glossary](docs/glossary.md), [repository map](AGENTS.md), [llms.txt](llms.txt) |
 | Ask questions without a GitHub account | [DeepWiki chat](https://deepwiki.com/jasonphillip/agent-run-hardware-lab) answers on a web page. For your own assistant, change `github.com` to `gitingest.com` in this repository's URL ([digest](https://gitingest.com/jasonphillip/agent-run-hardware-lab)), then paste or upload the digest into ChatGPT, Claude or another chatbot. |
-| See the scale of the work in traditional terms | [What this would traditionally cost to build](docs/traditional-cost.md), with the sources behind each number |
 
 ## License, citation and history
 
@@ -114,5 +113,3 @@ The worker repositories were merged with original authors and dates. [COMMIT-MAP
 I submitted an SBIR Phase I proposal in the first week of August 2025 and expected a decision in about 90 days. The decision took nine months, a wait that spanned the federal shutdown and the SBIR authorization lapse. During that wait I paid for the work myself and did it with coding agents in place of the three engineering specialists on the proposed team. The full technical report is dated May 3, 2026. Nine days later, on May 12, I was notified that the proposal was not selected. The [proposal record](docs/proposal/README.md) holds the chronology and crosswalk.
 
 I continued the build with coding agents and extended the work into on-board inference, controller measurements, and hierarchical INT8 model experiments. A conservative audit of selected archived LLM records counted **1,357 submitted interactions**, **217 identified conversations and coding sessions**, and **113 distinct activity dates**, from July 2, 2025 through October 15, 2026. [Methodology and aggregate data](docs/workflow-retrospective.md#activity-count-methodology).
-
-The [traditional team estimate](docs/traditional-cost.md) uses five specialists over about nine months.

@@ -34,7 +34,7 @@
     },
     {
       "title": "How It Was Built",
-      "purpose": "Who built the repository and how. One person using LLMs, the specification and hand-off workflow between sessions, the verification workbench, the documented corrections of model output, the timeline from the first FPGA question to measurements on silicon, and the traditional team estimate. Sources: README.md section \"How it was built\", docs/method.md, docs/case-study.md, docs/engineering-decisions.md, docs/workflow-retrospective.md, docs/traditional-cost.md, docs/proposal/README.md, planning/excerpts/human-steering.md, planning/excerpts/what-the-models-could-not-do.md.",
+      "purpose": "Who built the repository and how. One person using LLMs, the specification and hand-off workflow between sessions, the verification workbench, the documented corrections of model output, the timeline from the first FPGA question to measurements on silicon. Sources: README.md section \"How it was built\", docs/method.md, docs/case-study.md, docs/engineering-decisions.md, docs/workflow-retrospective.md, docs/proposal/README.md, planning/excerpts/human-steering.md, planning/excerpts/what-the-models-could-not-do.md.",
       "parent": "Overview"
     },
     {
