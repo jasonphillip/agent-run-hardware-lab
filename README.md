@@ -90,6 +90,21 @@ The original three worker repositories had separate agent sessions. A planning s
 
 The [simulator](workers/nv-sensor-sim/), [scalar models](workers/odmr-edge-ml/), [FPGA controller](workers/polarfire-hybrid-control/), and [vector tracker](workers/odmr-vector-tracking/) remain separate components. Processor software starts each kit controller update. The fabric clamp remains, but watchdog recovery still depends on processor execution. [Controller scope and safety limits](workers/polarfire-hybrid-control/README.md#safety-architecture).
 
+## Timeline against vendor tooling
+
+I started this work on Microchip's FPGA tools with Claude Code on 20 March 2026. Microchip released its own Claude Code assistant three months later, and it covers SmartHLS only. I wrote the build scripts, skills and checks that let an LLM use Libero SoC, SmartHLS and the VectorBlox SDK.
+
+| Date | Event |
+|---|---|
+| 2026-03-20 | My first Claude Code session on the machine that holds Libero SoC, SmartHLS and the VectorBlox SDK |
+| 2026-04-03 | First commit of the controller |
+| 2026-05-02 | PolarFire SoC Icicle kit delivered |
+| 2026-06 | Controller and model inference running on the kit |
+| 2026-06-19 | Microchip releases its [SmartHLS Coding Assistant with Claude Code](https://github.com/MicrochipTech/fpga-hls-examples/releases/tag/2025.2.1) |
+| 2026-07-02 | Eight-hour soak completed on the kit, 95.7 million steps at 3,319 Hz |
+| 2026-09-16 | Lattice introduces [Lattice Prompt](https://www.latticesemi.com/About/Newsroom/PressReleases/2026/Lattice-Advances-FPGA-Design-with-New-Leadership-AI-Driven-Development-Tool-Lattice-Prompt) |
+| 2026-09-30 | AMD publishes the first release of [Ross](https://github.com/Xilinx/ross-ai-assistant/releases) |
+
 ## Where to go
 
 | To | Open |
