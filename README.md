@@ -10,7 +10,7 @@ This repository connects NV-diamond spectrum simulation, field estimation, and a
 
 On the kit, I measured a median watchdog trip time of 2.000 ms over 120 trips with replayed input. An eight-hour processor-paced V250-to-PID soak ran at 3,319 Hz on the same development kit. The [results index](docs/results-index.md) gives the conditions and evidence for each measurement.
 
-I built the simulator, the models, the controller and the review system alone, using LLMs on work that is outside their training data. Local language-model critics checked written claims against the project's files. The [case study](docs/case-study.md) traces the build and the [reviewer path](docs/start-here-reviewers.md) starts with the evidence.
+I built the simulator, the models, the controller and the review system alone, using LLMs on work that is outside their training data. Local language-model critics checked written claims against the project's files. They are a weak filter: on a 60-claim test, most of the claims they accepted were unsupported ([results](#representative-results)), too many to trust the critics unattended. The [case study](docs/case-study.md) traces the build and the [reviewer path](docs/start-here-reviewers.md) starts with the evidence.
 
 ## Try it
 
@@ -61,6 +61,9 @@ If this is useful, star the repository, [report a reproduction result](https://g
 | Kit output matched INT8 TFLite output bit for bit on 512 held-out spectra. NPU timing median 0.038 ms per sample | Replayed synthetic spectra on the PolarFire SoC development kit, with timing from NPU start to poll | [Kit report](workers/odmr-edge-ml/docs/deployed_model_on_kit_2026-10.md) |
 | `make bench` mean field error: 10.53 µT against a 12.26 µT training-mean baseline | 200 synthetic test spectra, FP32 CPU run | [Benchmark](bench/README.md) |
 | Biased classical fit: 1.072 µT MAE against 2.560 µT without bias | Known-axis synthetic scalar task on a sealed set with design, fit and pass rule fixed before evaluation | [Bias comparison](workers/odmr-edge-ml/docs/scalar_bias_design_2026-10.md) |
+| Claim checker on a 60-claim test: the two local critics accepted 36 claims, and 27 of those were unsupported. With a third, stronger local critic and a rule that all three agree, it accepted 16, and 10 of those were unsupported; it gave no verdict on 58 % | 30 claims from a report draft and 30 deliberately altered ones. Three other LLMs wrote the reference key; no human graded it | [Claim-checker evaluation](orchestrator/tvw/audits/claim-eval/results-n2-2026-10-10.md) |
+
+Why the claim checker scores low, as far as the test shows: the two critics are small models that run on local hardware, and they marked most of the 60 claims SUPPORTED (51 and 43). One returned no readable verdict on 17 claims. Both accepted altered numbers; one accepted 7 of the 8 unit errors. So numbers in this repository are checked separately: scripts recompute them from saved outputs ([reproduce the evidence](docs/reproduce-evidence.md)). The test doesn't isolate one cause. The reference key is itself model-written, and its three labelers agreed on only 14 of the 30 report claims.
 
 The [full results index](docs/results-index.md) retains every result and its Limit column. The [engineering decisions](docs/engineering-decisions.md) record the corrections and the reasoning behind them.
 
