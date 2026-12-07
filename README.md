@@ -107,6 +107,8 @@ I started this work on Microchip's FPGA tools with Claude Code on 20 March 2026.
 | 2026-07-02 | Eight-hour soak completed on the kit, 95.7 million steps at 3,319 Hz |
 | 2026-09-16 | Lattice introduces [Lattice Prompt](https://www.latticesemi.com/About/Newsroom/PressReleases/2026/Lattice-Advances-FPGA-Design-with-New-Leadership-AI-Driven-Development-Tool-Lattice-Prompt) |
 | 2026-09-30 | AMD publishes the first release of [Ross](https://github.com/Xilinx/ross-ai-assistant/releases) |
+| 2026-10-21 | Altera announces [QuartusIQ](https://www.altera.com/newsroom/altera-launches-quartusIQ) for Quartus Prime Pro |
+| 2026-11-13 | GOWIN introduces [FabricPilot](https://www.gowinsemi.com/en/about/detail/latest_news/100/) |
 
 ## Where to go
 
