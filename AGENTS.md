@@ -1,6 +1,6 @@
 # Repository map
 
-This repository joins spectrum simulation, field estimators, and PolarFire SoC control. The kit-resident loop completed an 8.01-hour soak at 3,319 Hz with replayed input. Jason built the repository using LLMs and checked written claims with local critics. This map links the source and evidence; the [reviewer guide](docs/start-here-reviewers.md) gives a 20-minute reading path.
+This repository joins spectrum simulation, field estimators, and PolarFire SoC control. The kit-resident loop completed an 8.01-hour soak at 3,319 Hz with replayed input. Jason built the repository using LLMs and checked written claims with local critics. This map links the source and evidence; the [reviewer guide](docs/start-here-reviewers.md) offers a five-minute look at agent reliability and a 20-minute route through the hardware and model results.
 
 ## Layout
 
@@ -22,6 +22,8 @@ This repository joins spectrum simulation, field estimators, and PolarFire SoC c
 ## Commands and saved evidence
 
 The root [Makefile](Makefile) exposes `make install`, `make smoke`, `make verify-evidence`, and `make bench`.
+For a smaller offline check, run `python3 -B -m scripts.replay_checks` on macOS or Linux with Python 3.11 and Bash. It replays the build, board, handoff and critic checks using the included files.
+
 Installation downloads pinned CPU packages. The smoke check imports dependencies and generates four synthetic spectra without training.
 The [reproduction guide](docs/reproduce-evidence.md) lists tested platforms, Python versions, prerequisites, and exact commands.
 

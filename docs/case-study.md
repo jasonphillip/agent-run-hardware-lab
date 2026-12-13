@@ -103,7 +103,7 @@ Work reached beyond the Phase I feasibility plan in three areas: on-board infere
 
 The recorded activity is a conservative count from selected private archives. It shows over 1,300 submitted interactions in over 200 conversations and coding sessions, on over 100 dates between July 2025 and October 2026. These are not unique tasks, labor hours or a claim that I wrote every word. Rules and limits: [activity-count methodology](workflow-retrospective.md#activity-count-methodology) and the [aggregate counts](activity-counts-2026-10-16.json).
 
-Three decisions with their evidence and attribution: [engineering-decisions.md](engineering-decisions.md). Selected conversation evidence: [research and verification](../planning/excerpts/05-research-and-verification.md). Terms: [glossary](glossary.md). Back to the [project overview](../README.md).
+[Eight engineering decisions](engineering-decisions.md) · [Research and verification exchanges](../planning/excerpts/05-research-and-verification.md) · [Glossary](glossary.md) · [Project overview](../README.md)
 
 | Date | Event |
 |---|---|

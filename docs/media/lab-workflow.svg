@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="255" viewBox="0 0 1080 255" role="img" aria-labelledby="title desc">
+  <title id="title">From simulated spectra to a controller running on a PolarFire SoC</title>
+  <desc id="desc">Agent sessions on DGX Spark produce data and a model. An x86 machine compiles the model and builds the FPGA image. The board runs the controller. The evidence at each stage is a dataset manifest, a compiled hierarchy, and independent counters.</desc>
+  <rect width="1080" height="255" rx="14" fill="#f6f8fa"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#172c44">
+    <g transform="translate(18 17)">
+      <rect width="316" height="221" rx="10" stroke="#c9d7e1" fill="white"/>
+      <g transform="translate(19 19)" fill="none" stroke="#116799" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <rect width="42" height="15" rx="3"/><rect y="22" width="42" height="15" rx="3"/>
+        <path d="M7 7.5h8m-8 22h8M34 7.5h.1M34 29.5h.1"/>
+      </g>
+      <text x="78" y="35" font-size="24" font-weight="bold">DGX Spark</text>
+      <text x="79" y="57" font-size="17" fill="#50667b">Arm Linux</text>
+      <text x="19" y="96" font-size="22">Simulate spectra</text>
+      <text x="19" y="124" font-size="22">Train the neural network</text>
+      <rect x="1" y="144" width="314" height="76" rx="9" fill="#e8f4fd"/>
+      <text x="19" y="171" font-size="15" font-weight="bold" letter-spacing="1.5" fill="#165b88">CHECK THE INPUTS</text>
+      <text x="19" y="202" font-size="22" font-weight="bold">Dataset manifest</text>
+    </g>
+    <g transform="translate(382 17)">
+      <rect width="316" height="221" rx="10" stroke="#c9d7e1" fill="white"/>
+      <g transform="translate(19 19)" fill="none" stroke="#365a99" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <rect width="42" height="31" rx="3"/><path d="M14 38h14m-7-7v7M9 9l6 6-6 6m12 0h10"/>
+      </g>
+      <text x="78" y="35" font-size="24" font-weight="bold">x86 workstation</text>
+      <text x="79" y="57" font-size="17" fill="#50667b">Windows and WSL</text>
+      <text x="19" y="96" font-size="22">Compile with VectorBlox</text>
+      <text x="19" y="124" font-size="22">Build the FPGA in Libero</text>
+      <rect x="1" y="144" width="314" height="76" rx="9" fill="#edf0fb"/>
+      <text x="19" y="171" font-size="15" font-weight="bold" letter-spacing="1.5" fill="#364f89">CHECK THE BUILD</text>
+      <text x="19" y="202" font-size="22" font-weight="bold">Controller hierarchy</text>
+    </g>
+    <g transform="translate(746 17)">
+      <rect width="316" height="221" rx="10" stroke="#c9d7e1" fill="white"/>
+      <g transform="translate(19 16)" fill="none" stroke="#137664" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8">
+        <path d="M11 0v6m10-6v6m10-6v6M11 36v6m10-6v6m10-6v6M0 11h6m-6 10h6m-6 10h6m30-20h6m-6 10h6m-6 10h6"/>
+        <rect x="6" y="6" width="30" height="30" rx="3"/><rect x="14" y="14" width="14" height="14" rx="1"/>
+      </g>
+      <text x="78" y="35" font-size="24" font-weight="bold">PolarFire SoC</text>
+      <text x="79" y="57" font-size="17" fill="#50667b">RISC-V and FPGA</text>
+      <text x="19" y="96" font-size="22">Replay synthetic spectra</text>
+      <text x="19" y="124" font-size="22">Run the controller</text>
+      <rect x="1" y="144" width="314" height="76" rx="9" fill="#e3f5f0"/>
+      <text x="19" y="171" font-size="15" font-weight="bold" letter-spacing="1.5" fill="#0b6656">CHECK PROGRESS</text>
+      <text x="19" y="202" font-size="22" font-weight="bold">Independent counters</text>
+    </g>
+    <path d="M344 116h26m-10-10 10 10-10 10M708 116h26m-10-10 10 10-10 10" stroke="#526a83" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+</svg>

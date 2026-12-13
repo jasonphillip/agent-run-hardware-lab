@@ -17,7 +17,7 @@ A model's claim or report of a passed test is not independent verification.
 3. **The 90-day plan, March 4–11, 2026:** [playbook creation and review](playbook-creation-2026-03.md).
 4. **Building, March–June 2026:** [01 — build order and interfaces](01-build-order-and-interfaces.md), [02 — OU noise plan and worker feedback](02-ou-noise-wiring-prompt-and-review.md), [03 — external review to repository prompts](03-external-review-to-repo-prompts.md), [04 — correct claims and pause a plan](04-fixing-claims-and-pausing-a-plan.md), [05 — research and verification](05-research-and-verification.md), and [additional selections](building-additional-selections-2026.md).
 5. **Orchestration and publication, July–October 2026:** [protocol checks, contract correction, and negative results](orchestration-and-publication-2026.md); the [July steering exchange](human-steering.md#push-back) adds the earlier research request.
-6. **Human steering:** [direction, challenge, correction, and inferred learning arcs](human-steering.md).
+6. **Human steering** covers [hardware choices, delegation, corrections and attribution](human-steering.md).
 7. **What the models could not do:** [observations from this project](what-the-models-could-not-do.md), not a general benchmark.
 
 The [conversation index](../conversations-index.md) retains the 86-chat project table and lists the additional sources.

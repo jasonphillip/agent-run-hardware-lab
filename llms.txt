@@ -1,17 +1,18 @@
 # Agent-run hardware lab
 
-> NV-diamond spectrum simulation, scalar and vector field estimation, and PolarFire SoC control. The kit watchdog tripped at a median 2.000 ms over 120 trips with replayed input. Jason built the repository alone using LLMs, on work outside their training data, and local critics checked written claims against project evidence.
+> NV-diamond spectrum simulation, scalar and vector field estimation, and PolarFire SoC control. The kit watchdog tripped at a median 2.000 ms over 120 trips with replayed input. Jason directed coding agents, commissioned reviews and set acceptance criteria. The project records the limits of its local claim checker.
 
 ## Start here
 
 - [Project overview](README.md): scope, representative results, and repository layout.
-- [Reviewer guide](docs/start-here-reviewers.md): a 20-minute path through kit results, reproduction, and source reports.
+- [Reviewer guide](docs/start-here-reviewers.md): five minutes on agent reliability or 20 minutes on hardware and model evidence.
 - [Repository map](AGENTS.md): component paths, available commands, and evidence boundaries.
 - [Case study](docs/case-study.md): kit results, build method, and project history.
 - [2025 proposal excerpts](planning/excerpts/00-proposal-2025.md): eight attributed drafting selections.
 - [Conversation record](planning/excerpts/README.md): proposal, learning, planning, building, and review exchanges with source attribution.
 - [What the models could not do](planning/excerpts/what-the-models-could-not-do.md): observed limits and corrections from this project.
-- [Engineering decisions](docs/engineering-decisions.md): three decisions with their evidence: a baseline correction, a watchdog fix, and a loss ablation.
+- [Engineering decisions](docs/engineering-decisions.md): eight investigations with measurements, corrections and attribution.
+- [Offline replay](docs/reproduce-evidence.md#replay-four-checks) checks controller presence, board counters, handoff integrity and saved critic verdicts.
 - [Detailed results](docs/results-index.md): measured and simulated results with source reports.
 - [Contributing](CONTRIBUTING.md): reproduction, simulator, and classical-comparison tasks.
 

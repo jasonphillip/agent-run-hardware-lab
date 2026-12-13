@@ -1,7 +1,7 @@
 {
   "repo_notes": [
     {
-      "content": "This repository was built by one person, Jason Phillip, using LLMs on work that is outside their training data. He also built the system that did the work. It holds written specifications, file-based hand-offs between sessions, and local language-model critics that check written claims against the project's files. Sources for what he decided and corrected are planning/excerpts/human-steering.md, docs/engineering-decisions.md, docs/method.md, and orchestrator/README.md, section \"Checking the agents as well as the report\".",
+      "content": "Jason Phillip directed coding agents building a quantum sensor controller. The agents wrote most of the implementation and proposed technical fixes. Describe how Jason set the build order, asked for an audit before the wiring repair, commissioned reviews and chose to keep handoffs visible. Attribute each decision to the person or agent identified in planning/excerpts/human-steering.md, docs/engineering-decisions.md and docs/case-study.md. Distinguish source records from retrospective accounts.",
       "author": "Jason Phillip"
     },
     {
@@ -9,7 +9,7 @@
       "author": "Jason Phillip"
     },
     {
-      "content": "For the current state of a result, use README.md (Representative results), docs/results-index.md and docs/case-study.md. orchestrator/INVENTORY.md is a snapshot of the repository on 2026-07-01 with four later addenda, and a line marked SUPERSEDED there is history. archive/v0 holds the first attempts.",
+      "content": "Use docs/technical-overview.md, docs/results-index.md and docs/case-study.md for current measurements and limits. Read docs/engineering-decisions.md for superseded results. The inventory in orchestrator/INVENTORY.md is a historical snapshot with later addenda. The archive/v0 directory preserves earlier attempts.",
       "author": "Jason Phillip"
     },
     {
@@ -20,11 +20,11 @@
   "pages": [
     {
       "title": "Overview",
-      "purpose": "What the repository is, what ran on the PolarFire SoC kit and under which conditions, who built it and how, and where each part lives. Sources: README.md, llms.txt, AGENTS.md, docs/case-study.md."
+      "purpose": "Explain the agent workflow through the missing controller and the truncated review, with the scope of the eight-hour replay on a PolarFire SoC kit. Use README.md, docs/engineering-decisions.md, docs/technical-overview.md and docs/start-here-reviewers.md."
     },
     {
       "title": "Getting Started and Reproduction",
-      "purpose": "Root Makefile targets, supported Python versions, the smoke check, the synthetic CPU benchmark, saved-evidence verification scripts and the CI workflows. Sources: README.md, docs/reproduce-evidence.md, bench/README.md, .github/workflows.",
+      "purpose": "Show how to replay four checks offline with Python and Bash, then distinguish those checks from the full arithmetic verification, synthetic CPU benchmark and hardware deployment. Use scripts/replay_checks.py, docs/reproduce-evidence.md, docs/technical-overview.md and the CI workflows.",
       "parent": "Overview"
     },
     {
@@ -34,7 +34,7 @@
     },
     {
       "title": "How It Was Built",
-      "purpose": "Who built the repository and how. One person using LLMs, the specification and hand-off workflow between sessions, the verification workbench, the documented corrections of model output, the timeline from the first FPGA question to measurements on silicon. Sources: README.md section \"How it was built\", docs/method.md, docs/case-study.md, docs/engineering-decisions.md, docs/workflow-retrospective.md, docs/proposal/README.md, planning/excerpts/human-steering.md, planning/excerpts/what-the-models-could-not-do.md.",
+      "purpose": "Trace the simulator, training and FPGA dependencies across DGX Spark, the x86 workstation and the PolarFire kit. Explain Jason’s decisions, model contributions and limits on autonomous action. Use docs/lab.md, docs/method.md, docs/engineering-decisions.md, planning/excerpts/human-steering.md and workers/polarfire-hybrid-control/docs/agent_ground_truth_contract.md.",
       "parent": "Overview"
     },
     {
@@ -134,12 +134,12 @@
     },
     {
       "title": "Corpus, Search and Critic Pipeline",
-      "purpose": "The corpora built from project files, hybrid search, claim extraction and the ensemble of local critic models, including the critic-independence test.",
+      "purpose": "Explain the stale timing evidence in the May audits and the October 60-claim evaluation. Report acceptances, unsupported acceptances, abstentions and disagreement in the answer key. Use orchestrator/README.md and orchestrator/tvw/audits/claim-eval/results-n2-2026-10-10.md.",
       "parent": "Orchestrator: Tychon Workbench (TVW)"
     },
     {
       "title": "Dispatch, Agent Authorities and Daily Workflow",
-      "purpose": "File-based dispatches between sessions, ID reservation and leases, what each session may do, and the daily workflow.",
+      "purpose": "Connect the lost review findings and corrected benchmark to the file queue, explicit acknowledgments and Jason’s decision to retain manual visibility. Explain what a checksum cannot verify about a source. Use docs/engineering-decisions.md, scripts/replay_checks.py and orchestrator/docs/agent/dispatch.md.",
       "parent": "Orchestrator: Tychon Workbench (TVW)"
     },
     {

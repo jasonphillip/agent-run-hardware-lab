@@ -1,8 +1,44 @@
 # Reproduce the published evidence
 
-The published kit and software results have saved outputs for offline checks. `make verify-evidence` checks seven named parts of that record by comparing hashes and recomputing arithmetic. Jason directed the build and used local critics to check written claims. The command runs without training, inference, data fetches, or FPGA access. A reproduced scientific failure is a successful evidence check.
+Start with the [four local checks](#replay-four-checks) to inspect how agent work was verified. The [full arithmetic verification](#full-arithmetic-verification) covers seven saved evidence bundles and needs a separate checkout of the kit records. Both routes can reproduce an engineering failure successfully.
 
-## Install the arithmetic dependencies
+## Replay four checks
+
+From a checkout on macOS or Linux, run this command from the repository root with Python 3.11, Bash and the usual system utilities, including `shasum` or `sha256sum`. No package installation, network, GPU, model server or board is needed.
+
+```bash
+python3 -B -m scripts.replay_checks
+```
+
+The [replay script](../scripts/replay_checks.py) reads the following records and exits with an error if a check fails.
+
+| Check | Expected observation | Limit |
+|---|---|---|
+| [April synthesis reports](engineering-decisions.md#4-check-that-the-controller-survived-synthesis) | 0 controller hierarchy entries before repair, 45 afterward | Counts rows in the saved builds. No new synthesis or functional test. |
+| [July board log](#check-the-july-2-run) | Three accepted writes per iteration across all 957 intervals | Confirms progress with replayed input. |
+| [July handoff](engineering-decisions.md#8-verify-what-arrives-in-another-session) | Removing findings 1–3 after sending triggers a digest mismatch. Removing them before sending passes. | Exercises the current delivery script in a temporary queue using a copy of the replacement review. |
+| [October claim evaluation](engineering-decisions.md#5-test-the-claim-checker) | Two critics accepted 36 claims, including 27 unsupported by the key. Three accepted 16, including 10 unsupported. | Rescores saved verdicts with the original scoring code. No fresh model judgments. |
+
+This replay is separate from the full `make verify-evidence` procedure below. It tests recorded examples and the current handoff mechanism. It cannot estimate the frequency of these problems across all agent work.
+
+## Check the July 2 run
+
+[Commit `d6127ef`](https://github.com/jasonphillip/agent-run-hardware-lab/commit/d6127ef45b79762538b50c3bea6b0ebce2c96a91) includes the [test criteria](../workers/polarfire-hybrid-control/libero/reports/2026-07-02-mss-paced/soak_header.txt), [heartbeat log](../workers/polarfire-hybrid-control/libero/reports/2026-07-02-mss-paced/heartbeat_8h.log) and [saved summary](../workers/polarfire-hybrid-control/libero/reports/2026-07-02-mss-paced/soak_summary_8h.txt). The [report](../workers/polarfire-hybrid-control/docs/mss_paced_loop_measured_2026-07-02.md) ends one sample earlier. Both windows start at 11:14:34 UTC.
+
+| Window | Last sample (UTC) | Samples | Software iterations | FPGA writes counted |
+|---|---|---:|---:|---:|
+| Report | 19:15:03 | 957 | 95,681,736 | 287,045,208 |
+| Saved summary | 19:15:33 | 958 | 95,781,702 | 287,345,106 |
+
+**Why three writes?** The [software loop](https://github.com/jasonphillip/agent-run-hardware-lab/blob/d6127ef45b79762538b50c3bea6b0ebce2c96a91/workers/polarfire-hybrid-control/firmware/linux/v250_pid_loop.c#L676-L694) writes the low and high halves of the error and the neural correction to one [register block](../workers/polarfire-hybrid-control/docs/two_slot_register_map_2026-06-17.md). The [FPGA counter](https://github.com/jasonphillip/agent-run-hardware-lab/blob/d6127ef45b79762538b50c3bea6b0ebce2c96a91/workers/polarfire-hybrid-control/libero/hdl/pid_csr_block.v#L320-L329) counts accepted writes there. A fourth write starts the controller through a separate block.
+
+Both windows round to **3,318.9 Hz**. The software count and the FPGA counter measure progress at different points in the same run. The [replay](../scripts/replay_checks.py) compares differences between adjacent samples. An error in one interval cannot be canceled by an opposite error in the next.
+
+## Full arithmetic verification
+
+`make verify-evidence` compares file hashes and recomputes published metrics from saved outputs. After setup it runs without training, inference, data fetches or FPGA access.
+
+### Install the arithmetic dependencies
 
 Use Python 3.11 for the documented CI route.
 Python 3.12 and 3.13 are also accepted by the installer.
@@ -20,7 +56,7 @@ This setup step downloads packages into `.venv`.
 To keep the environment elsewhere, add `VENV=/absolute/path/to/environment` to setup and verification.
 An existing environment can be selected with `EVIDENCE_PY=/absolute/path/to/python`.
 
-## Fetch the pinned public kit records separately
+### Fetch the pinned public kit records separately
 
 The original kit output lives in a second public repository.
 The main repository contains its labels, CPU predictions and exact reference hashes.
@@ -45,7 +81,7 @@ The required files are `hw.bin`, `hw.json`, `sim.npz`, `sim.json`, and `input.in
 The pinned [array manifest](../workers/odmr-edge-ml/docs/kit-run-2026-10-14/ARRAYS.manifest.json) records their sizes and hashes.
 These hashes are mandatory even when files come from an existing local copy.
 
-## Run the offline verification
+### Run the offline verification
 
 Keep the shell variable from the preceding step:
 
@@ -87,7 +123,7 @@ The report records peak child memory on both Linux and macOS.
 macOS does not receive the Linux address-space limit; its reported memory is observational.
 The command does not reproduce every historical experiment, validate hardware physics, or remeasure timing.
 
-## Observed local acceptance
+### Observed local acceptance
 
 These local checks ran on 2026-10-16, before publication.
 CI for these edits was pending at that point; inspect the workflow for the published commit.

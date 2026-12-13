@@ -1,4 +1,4 @@
-"""Failure contracts: missing or changed evidence must never produce aggregate PASS."""
+"""Check the offline replay and reject missing or changed evidence."""
 from pathlib import Path
 import subprocess
 import sys
@@ -62,6 +62,30 @@ class ReproductionFailureTests(unittest.TestCase):
     def test_optimized_python_cannot_disable_evidence_assertions(self):
         result = self.run_wrapper("--kit-evidence-dir", "/nonexistent-kit", optimize=True)
         self.assert_failed(result, "requires assertions")
+
+
+class ReplayTests(unittest.TestCase):
+    def test_replay_from_checkout(self):
+        result = subprocess.run([sys.executable, "-B", "-m", "scripts.replay_checks"],
+                                cwd=ROOT, text=True, capture_output=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        for section in ("Build", "Board", "Handoff", "Critics"):
+            self.assertIn(section, result.stdout)
+
+    def test_offsetting_write_errors_cannot_pass_on_totals(self):
+        from scripts.replay_checks import REPORTS, check_counters
+
+        log = REPORTS / "2026-07-02-mss-paced/heartbeat_8h.log"
+        lines = log.read_text(encoding="utf-8").splitlines()
+        # One extra write in one interval, one fewer in the next. Both totals still match.
+        sample = lines[10].split()
+        sample[5] = hex(int(sample[5], 16) + 1)
+        lines[10] = " ".join(sample)
+        with tempfile.TemporaryDirectory() as directory:
+            altered = Path(directory) / "altered.log"
+            altered.write_text("\n".join(lines), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "write count mismatch"):
+                check_counters(altered)
 
 
 if __name__ == "__main__":
