@@ -62,7 +62,7 @@ Sources: private export, not published. The Codex export records gpt-6-astra. Th
 
 > Stress test: the direct estimator's gain does **not** survive realistic conditions — that is the honest result the plan was built to surface, and it goes into the headline. Verifying the summary hash and recomputing the key numbers from the saved predictions before I write any public text.
 
-**What happened next.** The [stress-test report](../../workers/odmr-edge-ml/docs/scalar_stress_test_2026-10.md) and [README results table](../../README.md#representative-results) publish the failed criterion. The report states that saved predictions were recomputed; these were synthetic tests, with no deployment change.
+**What happened next.** The [stress-test report](../../workers/odmr-edge-ml/docs/scalar_stress_test_2026-10.md) and [results index](../../docs/results-index.md#detailed-results) publish the failed criterion. The report states that saved predictions were recomputed; these were synthetic tests, with no deployment change.
 
 <a id="c4"></a>
 ## C4. Another LLM's review, checked against the record
