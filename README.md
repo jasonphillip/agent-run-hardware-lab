@@ -6,9 +6,14 @@ In April 2026, my FPGA design passed timing. The synthesis tool had removed the 
 
 In July, two review agents independently found a bug that invalidated a result in favor of my neural tracker. The session responsible for fixing it received my message starting halfway through finding number four. The bug was finding number one.
 
-I needed a way to check what survived each step, from a review passed between agents to a circuit programmed onto a board. The [controller ran for eight hours](#what-reached-hardware) on a PolarFire SoC development kit with replayed synthetic inputs. This repository contains the [checks](scripts/replay_checks.py), the [original failures](docs/engineering-decisions.md) and the [measurements](docs/results-index.md).
+I needed a way to check what survived each step, from a review passed between agents to a circuit programmed onto a board. This repository contains the [checks](scripts/replay_checks.py), the [original failures](docs/engineering-decisions.md) and the [measurements](docs/results-index.md).
 
 [Five-minute review](docs/start-here-reviewers.md#five-minute-review) · [Technical overview](docs/technical-overview.md) · [Who did what](planning/excerpts/human-steering.md) · [Board recording](docs/board-demo-2026-10-22.md)
+
+<p align="center">
+  <a href="docs/lab.md"><img src="docs/media/icicle-kit-in-enclosure.jpg" width="420" alt="My PolarFire SoC Icicle Kit mounted in its enclosure"></a>
+</p>
+<p align="center"><em>My PolarFire SoC Icicle Kit completed <a href="#what-reached-hardware">95.7 million control iterations in 8.01 hours</a> using replayed synthetic inputs.</em></p>
 
 ## When a successful build was wrong
 
@@ -42,7 +47,15 @@ The simulator generates spectra like those a sensor would produce. A classical c
 
 ChatGPT proposed starting three repositories at once. [I kept the split and rejected the schedule](planning/docs/repo-architecture-decisions.md#overall-architecture). The training code needed a stable dataset from the simulator. The hardware build needed a model the accelerator compiler could accept. I started each stage when the preceding one could supply its input.
 
-[![Three stages of the lab. DGX Spark agents produced datasets and models. The x86 workstation compiled the model and built the FPGA image. The PolarFire kit ran the controller. I reviewed the resulting manifests, reports and hardware counters before proceeding.](docs/media/lab-workflow.svg)](docs/lab.md)
+```mermaid
+flowchart TD
+    S["Simulation agent"] -->|"Spectra and dataset manifest"| M["Training agent"]
+    M -->|"INT8 model"| F["FPGA agent"]
+    S -.->|"Spectrum sequences"| V["Vector tracking study — software"]
+    F -->|"FPGA image and model"| K["PolarFire kit"]
+    F -.->|"Synthesis reports"| R["I reviewed the evidence"]
+    K -.->|"Hardware counters"| R
+```
 
 I coordinated separate sessions for simulation, machine learning and hardware. Claude Code and Codex wrote most of the implementation. Models supplied much of the mathematics and proposed designs. I specified interfaces, chose experiments, commissioned independent reviews and decided which results we could use.
 
@@ -67,6 +80,10 @@ In an [October follow-up](docs/engineering-decisions.md#5-test-the-claim-checker
 
 Even the three-critic panel accepted four deliberately altered claims. The reference key had limits too. Three model labelers agreed on only 14 of the 30 original claims. I use the critics to flag things to investigate. For numerical results, I want a calculation someone else can run.
 
+![Build, index, verify. Agents produce code, reports and measurements. Two local critics check claims against retrieved project records. A failed check sends the claim back for up to two repair attempts.](docs/media/verification-system-2026-12-02.png)
+
+*The two-critic workflow. [View the full diagram](docs/media/verification-system-2026-12-02.png) or [inspect the saved verdicts](orchestrator/tvw/audits/claim-eval/verdicts-n2.csv).*
+
 ## What agents could decide on their own
 
 In June, inference stalled on the board. The software expected a V250 accelerator. The project notes said V250. Claude checked the generated design and read the board’s version register. Both showed **V500**. After a rebuild, the board reported V250 and [inference completed three times out of three](workers/polarfire-hybrid-control/docs/rung_f_v250_on_silicon_results_2026-06-16.md).
@@ -89,15 +106,11 @@ After three more truncated messages on July 9, I moved reviews into files with S
 
 ## What reached hardware
 
-<a href="docs/lab.md"><img align="right" width="245" src="docs/media/icicle-kit-in-enclosure.jpg" alt="My PolarFire SoC Icicle Kit in its enclosure"></a>
-
 On July 2 the kit’s RISC-V processor ran **95,681,736 iterations over 8.01 hours** at **3,319 Hz**. A separate FPGA counter recorded **287,045,208 accepted writes**. That is exactly three per iteration across every recorded interval.
 
 The kit replayed synthetic spectra. Its output could not affect the next input. This establishes sustained execution on the board. Live sensing, noise suppression and navigation remain unproven.
 
 [Board log and counter check](docs/reproduce-evidence.md#check-the-july-2-run) · [Watchdog behavior](docs/engineering-decisions.md#2-test-actual-fallback-rather-than-count-watchdog-trips) · [Results and limits](docs/results-index.md)
-
-<br clear="right">
 
 ## Explore the repository
 
