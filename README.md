@@ -17,17 +17,19 @@ Both results initially looked convincing. Each changed how I worked with AI.
 
 ## How this started
 
-In summer 2025, I developed a [proposal](docs/proposal/README.md) to use a nitrogen-vacancy (NV) diamond magnetometer for satellite navigation. My background was in machine learning and star trackers. I had no formal training in quantum sensing, FPGA design or control theory.
+This lab is the latest project in [four years of learning with LLMs](https://jasonphillip.com/blog/road-map-from-blue-collar-to-space-programs/). Before this project, I wrote data pipelines and a starfield simulator in Python and used TypeScript to define AWS infrastructure.
+
+In summer 2025, I developed a [proposal](docs/proposal/README.md) to use a nitrogen-vacancy (NV) diamond magnetometer for satellite navigation. I had no formal training in quantum sensing, FPGA design or control theory.
 
 The plan called for three additional engineers. While waiting for funding, I began building the simulator, neural network and controller with coding agents. When the proposal was declined, I kept going.
 
-**One of the hardest parts was deciding what I needed to learn myself, what I could delegate and how I would recognize a wrong answer.**
+**One of the hardest parts was [deciding what I needed to learn myself](docs/how-i-decided-what-to-learn.md), what I could delegate and how I would recognize a wrong answer.**
 
 ## Learning enough to challenge the agents
 
 I began [studying Microchip’s FPGA manuals](docs/method.md#grounded-qa-over-vendor-manuals) in April 2025. By August, I had collected 22 sources in one notebook. In September, I [asked Gemini](planning/excerpts/learning-and-waiting-2025-26.md#a2) how reliably models could guide me through a smaller vendor’s tools.
 
-In April 2026, a convolutional neural network (CNN) failed to compile for the VectorBlox accelerator. Claude recommended dropping the CNN. I had worked with CNNs on a star tracker. Before ruling out the whole architecture, I asked for a second opinion about the compiler failure.
+In April 2026, a convolutional neural network (CNN) failed to compile for the VectorBlox accelerator. Claude recommended setting the CNN aside for the first phase. I’d used the same tools for a CNN on a star tracker, so I [asked for a second opinion](docs/learning-evidence.md#the-cnn-compiled) before ruling out the whole architecture.
 
 Gemini suggested [replacing the final dense layer with a convolution](https://github.com/jasonphillip/agent-run-hardware-lab/blob/9d68596e712547464f69dbbd0c0bd736953ec2c3/archive/v0/tychon-odmr-ml/src/tychon_odmr_ml/models/fcnn.py). The revised network compiled. We recorded the workaround in the build machine’s instructions for future sessions.
 
