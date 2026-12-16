@@ -2,11 +2,13 @@
 
 **How I directed coding agents to build a quantum sensor controller and tested whether their work held up on real hardware.**
 
+I was learning parts of quantum sensing and FPGA engineering from the same AI models whose work I was responsible for reviewing. I needed a way to catch mistakes even when the models and I agreed.
+
 In April 2026, my FPGA design passed timing. The synthesis tool had removed the controller I was trying to build.
 
 In July, two review agents independently found a bug that invalidated a result in favor of my neural tracker. The session responsible for fixing it received my message starting halfway through finding number four. The bug was finding number one.
 
-I needed a way to check what survived each step, from a review passed between agents to a circuit programmed onto a board. This repository contains the [checks](scripts/replay_checks.py), the [original failures](docs/engineering-decisions.md) and the [measurements](docs/results-index.md).
+This repository documents how I learned where to trust coding agents, when to intervene and how to verify their work through [executable checks](scripts/replay_checks.py), [engineering failures](docs/engineering-decisions.md) and [physical measurements](docs/results-index.md).
 
 [Five-minute review](docs/start-here-reviewers.md#five-minute-review) · [Technical overview](docs/technical-overview.md) · [Who did what](planning/excerpts/human-steering.md) · [Board recording](docs/board-demo-2026-10-22.md)
 
@@ -14,6 +16,71 @@ I needed a way to check what survived each step, from a review passed between ag
   <a href="docs/lab.md"><img src="docs/media/icicle-kit-in-enclosure.jpg" width="420" alt="My PolarFire SoC Icicle Kit mounted in its enclosure"></a>
 </p>
 <p align="center"><em>My PolarFire SoC Icicle Kit completed <a href="#what-reached-hardware">95.7 million control iterations in 8.01 hours</a> using replayed synthetic inputs.</em></p>
+
+## Why I built it this way
+
+In August 2025, I submitted my first [SBIR Phase I proposal](docs/proposal/README.md) to investigate whether a nitrogen-vacancy (NV) diamond magnetometer could improve satellite navigation. I expected a decision within approximately 90 days. If selected, I anticipated having about a week to begin a 90-day project with three additional engineering specialists. As the proposed principal investigator, I would also have to satisfy the SBIR requirement that my company be my primary employer at the time of award and throughout the project.
+
+The federal shutdown and lapse in SBIR authorization [disrupted the timeline I had planned around](planning/excerpts/learning-and-waiting-2025-26.md#a3). What I expected to be a three-month wait became nine months. For much of that time, I operated on the assumption that a decision could arrive any day and that I might have only a week or two to begin. I didn’t know whether I would receive funding, when I would find out or when the work would have to start.
+
+I kept myself available to begin on short notice. This limited the other commitments I could make. As a first-time applicant working on a defense proposal, I was uncertain about whom I could consult while it was under review and chose to keep the technical work private.
+
+I saw two options. I could walk away from the opportunity or invest my own time and money in preparing for it.
+
+I decided to start anyway.
+
+### Preparing for a project that might never be funded
+
+I initially developed a 90-day execution plan so I could begin immediately if selected. As the delay continued, I decided to see how much of that plan I could implement myself, without the three specialists the proposal had budgeted for.
+
+I funded the work myself and [adapted the plan for one person working with AI agents](planning/docs/90-day-execution-playbook-v4.md).
+
+My objective was to establish the entire development pipeline.
+
+- Simulate the physics of an NV-diamond magnetometer and generate synthetic optically detected magnetic resonance (ODMR) spectra.
+- Select, train and evaluate neural network architectures that could operate within the constraints of an embedded accelerator.
+- Quantize and compile the selected model for Microchip’s VectorBlox accelerator.
+- Integrate the model with a classical controller, generate an FPGA bitstream and ultimately measure execution on physical hardware.
+
+Several of these disciplines were [outside my previous training](docs/method.md#how-i-came-up-to-speed). With an uncertain start date, I couldn’t afford to spend months becoming proficient in each one before moving to the next.
+
+I adopted a **just-in-time learning** approach. I let the agents attempt each stage, investigated what they could accomplish and concentrated my own learning where their limitations became apparent or where I couldn’t independently evaluate a result.
+
+What I needed to learn next depended on what I could no longer confidently verify.
+
+### Building an agent workflow for unfamiliar hardware
+
+When I began this work, I couldn’t find an established playbook for taking a project like this from simulation to a programmed PolarFire FPGA using coding agents.
+
+I was particularly concerned about how reliably general-purpose language models could reason about a less common FPGA architecture and its proprietary toolchain. Advice that worked for another manufacturer’s device, software release or hardware configuration could be entirely wrong for mine.
+
+By August 2025, I had assembled [a notebook containing 22 sources](docs/method.md#grounded-qa-over-vendor-manuals), including Microchip’s documentation, reference designs and deployment examples, to ground the models in the hardware I was actually using.
+
+I began using Claude Code with Microchip’s tools [in March 2026](docs/technical-overview.md#timeline-against-vendor-tooling). In [one April exchange](planning/excerpts/05-research-and-verification.md#1-stop-speculative-patching-and-ask-for-research), a model explicitly acknowledged that its sources did not contain the information I needed. The receiving coding agent treated its subsequent recommendations as actionable guidance anyway.
+
+I progressively built my own [agent harness](orchestrator/README.md) around the work. It grew to include persistent project memory, separate implementation and review sessions, shared data contracts, automated verification, controlled access to hardware and mechanisms for detecting incomplete handoffs.
+
+Much of this infrastructure emerged from failures I encountered along the way.
+
+### Why physical hardware mattered
+
+Working alone introduced a problem I couldn’t resolve by asking more models to review the work. If a model introduced an incorrect assumption while teaching me a subject, I could carry that same assumption into my evaluation of its work. Another model could reinforce it.
+
+I needed evidence that could expose mistakes shared by the agents and me.
+
+On May 3, 2026, I had a [complete technical report](docs/proposal/README.md#origin-team-and-report-chronology). Nine days later, I learned that my proposal had not been selected.
+
+I kept building.
+
+The original FPGA deliverable called for implementation analysis, timing reports and power estimates. I wanted to establish whether the design could actually be programmed onto a device, execute the trained model and sustain operation independently of my workstation.
+
+On June 15, I [successfully programmed the production PolarFire SoC](workers/polarfire-hybrid-control/libero/reports/2026-06-15-program/program.log). Four days later, Microchip published its own [SmartHLS coding assistant example using Claude Code](https://github.com/MicrochipTech/fpga-hls-examples/releases/tag/2025.2.1).
+
+On July 2, the controller completed [95.7 million iterations over eight hours](#what-reached-hardware) using replayed synthetic inputs. A separate hardware counter recorded exactly three accepted writes per iteration across [every measured interval](docs/reproduce-evidence.md#check-the-july-2-run).
+
+That established sustained execution on physical hardware. Live sensing and navigation performance remain open questions.
+
+This repository preserves the path to that result, including the mistaken assumptions, failed implementations, flawed experiments and changes I made to how the agents operated.
 
 ## When a successful build was wrong
 
@@ -41,8 +108,6 @@ You can reproduce the **0 and 45** counts, check every interval of the eight-hou
 
 ## How I organized the work
 
-In 2025 I [proposed](docs/proposal/README.md) using a nitrogen-vacancy (NV) diamond magnetometer for satellite navigation. The plan called for three additional engineers. While waiting for funding I started building the system with coding agents. When the proposal was declined, I kept going.
-
 The simulator generates spectra like those a sensor would produce. A classical controller tracks a dip in the spectrum. A small neural network estimates a correction, and logic on the FPGA limits how much it can change the command.
 
 ChatGPT proposed starting three repositories at once. [I kept the split and rejected the schedule](planning/docs/repo-architecture-decisions.md#overall-architecture). The training code needed a stable dataset from the simulator. The hardware build needed a model the accelerator compiler could accept. I started each stage when the preceding one could supply its input.
@@ -61,7 +126,7 @@ I coordinated separate sessions for simulation, machine learning and hardware. C
 
 Each session needed a reliable record of what the others had done. In July an agent dated a quotation by the file name, missing that the passage was added days later. I [changed the instructions](docs/method.md#how-the-agents-kept-context) to require the date of the passage itself.
 
-The [lab setup](docs/lab.md) shows how the agents drove the machines over SSH. The [decision log](planning/docs/decision-log.md) records alternatives we rejected. I began using Claude Code with Microchip’s tools [in March](docs/technical-overview.md#timeline-against-vendor-tooling). Microchip published its [SmartHLS assistant example](https://github.com/MicrochipTech/fpga-hls-examples/releases/tag/2025.2.1) on June 19.
+The [lab setup](docs/lab.md) shows how the agents drove the machines over SSH. The [decision log](planning/docs/decision-log.md) records alternatives we rejected.
 
 ## What happened when I used AI to verify AI
 
