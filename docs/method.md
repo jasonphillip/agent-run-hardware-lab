@@ -119,6 +119,20 @@ I came to this from machine learning and star-tracker work, not from NV physics 
 
 From the first NV question to the first measurement on silicon took just under a year. The build itself, from the first simulator commit to that measurement, took about three months.
 
+## Research relevance and limitations
+
+**When an agent reports success, what did it actually verify?**
+
+In [*Agentic coding and persistent returns to expertise*](https://www.anthropic.com/research/claude-code-expertise), published June 16, 2026, Anthropic analyzed about 400,000 interactive Claude Code sessions from roughly 235,000 people. The researchers assessed success using evidence in transcripts, including commits and passing tests. They couldn’t directly observe what happened to the work afterward.
+
+In this lab I could follow a claim across sessions and check it against the board. The [June 15 commit](https://github.com/jasonphillip/agent-run-hardware-lab/commit/55df5d32bf72c7503e5093f776449b3e627bd7c8) said the V250 accelerator was present. The [first investigation](https://github.com/jasonphillip/agent-run-hardware-lab/blob/a3a02df8e5462720429769135cba66c194768455/workers/polarfire-hybrid-control/firmware/linux/reports/2026-06-15-bringup/rung_cdef_results_2026-06-15.md?plain=1#L80-L95) took that for granted. On June 16, [the board’s version register and the generated design](https://github.com/jasonphillip/agent-run-hardware-lab/blob/c4d9aa67e68329b1300f590116c814d597c1b57e/workers/polarfire-hybrid-control/docs/rung_f_decerr_handoff_2026-06-16.md?plain=1#L226-L238) both identified a V500.
+
+That suggests a test for another agent. Given only the [programming log](../workers/polarfire-hybrid-control/libero/reports/2026-06-15-program/program.log), would it ask for a version reading before naming the accelerator?
+
+My [dated questions](#how-i-came-up-to-speed) and [selected exchanges](../planning/excerpts/README.md) trace how my supervision changed across several generations of models. In November 2024 I asked what VHDL meant. By June 2026 I was [asking Codex](../workers/polarfire-hybrid-control/docs/codex_compaction_handoff_2026-06-16.md#user-intent) to write [rules for confirming a diagnosis](../workers/polarfire-hybrid-control/docs/agent_ground_truth_contract.md#conclusion-gate). Agents had to make a prediction, run a test, record the raw result and say what could disprove their explanation.
+
+This is one person’s experience. I selected the exchanges for publication, and some records are incomplete. My skills, the models and the tasks changed together. These records can’t isolate the effect of any one change or tell us how often other users encounter the same failures.
+
 ## Effort in numbers
 
 These counts come from the Claude Code and Codex session logs on my machines and from the git history in this repo. A session is one agent conversation in a repository. A prompt is one message I typed, not counting tool results or slash commands. I didn't log my own hours, so there's no hours figure here.
