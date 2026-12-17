@@ -138,12 +138,14 @@ I archived the older run, added the final reports and reran the audit. [Five of 
 
 In an [October follow-up](docs/engineering-decisions.md#5-test-the-claim-checker), I tested the critics on 30 report claims and 30 deliberately altered claims. Acceptance required unanimous support.
 
-| Local reviewers | Claims accepted | Accepted but unsupported by the key | No verdict |
-|---|---:|---:|---:|
-| Two critics | 36 | 27 | 24 |
-| Three critics | 16 | 10 | 35 |
+| Reviewers | Claims accepted | Unsupported by answer key | Deliberately altered claims accepted | No verdict |
+|---|---:|---:|---:|---:|
+| Two | 36 | 27 | **16 of 30** | 24 |
+| Three | 16 | 10 | **4 of 30** | 35 |
 
-Even the three-critic panel accepted four deliberately altered claims. The reference key had limits too. Three model labelers agreed on only 14 of the 30 original claims. I use the critics to flag things to investigate. For numerical results, I want a calculation someone else can run.
+With three reviewers, 12 fewer altered claims passed and 11 more claims received no verdict. The unsupported totals include the [deliberately altered claims](orchestrator/tvw/audits/claim-eval/labels_constructed.csv) that each panel accepted. For the original claims, the three models that supplied the answer key agreed on only 14 of 30.
+
+I use the critics to flag things to investigate. For numerical results, I want a calculation someone else can run.
 
 ![Build, index, verify. Agents produce code, reports and measurements. Two local critics check claims against retrieved project records. A failed check sends the claim back for up to two repair attempts.](docs/media/verification-system-2026-12-02.png)
 
