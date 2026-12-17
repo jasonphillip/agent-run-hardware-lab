@@ -1,14 +1,28 @@
 # Agent-run hardware lab
 
-**How I directed coding agents to build a quantum sensor controller and tested whether their work held up on real hardware.**
+**On June 15, 2026, the day before Anthropic published [research](https://www.anthropic.com/research/claude-code-expertise) asking whether people without formal coding experience could direct AI agents through complex technical work, I successfully programmed a physical FPGA using coding agents.**
 
-I was learning parts of quantum sensing and FPGA engineering from the same AI models whose work I was responsible for reviewing. I needed a way to catch mistakes even when the models and I agreed.
+I had no training in FPGA engineering, and this was my first time successfully loading a bitstream onto an FPGA.
 
-In April 2026, my FPGA design passed timing. The synthesis tool had removed the controller I was trying to build.
+I accomplished this months before several major FPGA manufacturers, including AMD, Lattice, Altera and GOWIN, [announced or released their own AI-assisted development tools for their FPGA toolchains](https://github.com/jasonphillip/agent-run-hardware-lab/blob/main/docs/technical-overview.md#timeline-against-vendor-tooling).
 
-In July, two review agents independently found a bug that invalidated a result in favor of my neural tracker. The session responsible for fixing it received my message starting halfway through finding number four. The bug was finding number one.
+Microchip, the manufacturer of the device I had just programmed, published its own [SmartHLS coding assistant example using Claude Code](https://github.com/MicrochipTech/fpga-hls-examples/releases/tag/2025.2.1) four days after my successful programming run.
 
-I kept [records of what the agents recommended](planning/excerpts/README.md) and what I accepted or challenged. The [executable checks](scripts/replay_checks.py) and [physical measurements](docs/results-index.md) show which decisions held up. The [engineering notes](docs/engineering-decisions.md) show how the results changed the instructions I gave future agents.
+I was building a quantum sensor controller originally proposed for a four-person engineering team, including three additional engineering specialists. When an anticipated three-month funding decision stretched to nine months, I decided to fund the work myself and see how much I could accomplish alone with AI agents.
+
+I was using LLMs to learn enough about quantum sensing and FPGA engineering to determine what to instruct other LLMs to build.
+
+That created a problem.
+
+**If the models taught me something incorrectly, how would I recognize that mistake when reviewing an implementation based on my own instructions?**
+
+I needed a source of evidence independent of both the models and my own understanding.
+
+The original proposal called for FPGA implementation analysis, timing reports and power estimates. I decided to go further and test the design on physical hardware.
+
+Anthropic’s study examined approximately 400,000 Claude Code sessions. Its researchers acknowledged that they could not directly observe users’ real-world outcomes.
+
+**This repository documents one such outcome, including the original conversations, engineering decisions, mistaken assumptions, corrections and independent physical measurements.**
 
 [Five-minute review](docs/start-here-reviewers.md#five-minute-review) · [Technical overview](docs/technical-overview.md) · [When I challenged the agents and when I should have](planning/excerpts/human-steering.md#three-decisions-during-the-hardware-build) · [Board recording](docs/board-demo-2026-10-22.md)
 
