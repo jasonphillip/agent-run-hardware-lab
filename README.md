@@ -1,35 +1,21 @@
 # Agent-run hardware lab
 
-**On June 15, 2026, the day before Anthropic published [research](https://www.anthropic.com/research/claude-code-expertise) asking whether people without formal coding experience could direct AI agents through complex technical work, I successfully programmed a physical FPGA using coding agents.**
+**How I directed coding agents to build a quantum sensor controller and tested whether their work held up on real hardware.**
 
-I had no training in FPGA engineering, and this was my first time successfully loading a bitstream onto an FPGA.
+I was learning parts of quantum sensing and FPGA engineering from the same AI models whose work I was responsible for reviewing. I needed a way to catch mistakes even when the models and I agreed.
 
-I accomplished this months before several major FPGA manufacturers, including AMD, Lattice, Altera and GOWIN, [announced or released their own AI-assisted development tools for their FPGA toolchains](https://github.com/jasonphillip/agent-run-hardware-lab/blob/main/docs/technical-overview.md#timeline-against-vendor-tooling).
+In April 2026, my FPGA design passed timing. The synthesis tool had removed the controller I was trying to build.
 
-Microchip, the manufacturer of the device I had just programmed, published its own [SmartHLS coding assistant example using Claude Code](https://github.com/MicrochipTech/fpga-hls-examples/releases/tag/2025.2.1) four days after my successful programming run.
+In July, two review agents independently found a bug that invalidated a result in favor of my neural tracker. The session responsible for fixing it received my message starting halfway through finding number four. The bug was finding number one.
 
-I was building a quantum sensor controller originally proposed for a four-person engineering team, including three additional engineering specialists. When an anticipated three-month funding decision stretched to nine months, I decided to fund the work myself and see how much I could accomplish alone with AI agents.
+This repository documents how I learned where to trust coding agents, when to intervene and how to verify their work through [executable checks](scripts/replay_checks.py), [engineering failures](docs/engineering-decisions.md) and [physical measurements](docs/results-index.md).
 
-I was using LLMs to learn enough about quantum sensing and FPGA engineering to determine what to instruct other LLMs to build.
-
-That created a problem.
-
-**If the models taught me something incorrectly, how would I recognize that mistake when reviewing an implementation based on my own instructions?**
-
-I needed a source of evidence independent of both the models and my own understanding.
-
-The original proposal called for FPGA implementation analysis, timing reports and power estimates. I decided to go further and test the design on physical hardware.
-
-Anthropic’s study examined approximately 400,000 Claude Code sessions. Its researchers acknowledged that they could not directly observe users’ real-world outcomes.
-
-**This repository documents one such outcome, including the original conversations, engineering decisions, mistaken assumptions, corrections and independent physical measurements.**
-
-[Five-minute review](docs/start-here-reviewers.md#five-minute-review) · [Technical overview](docs/technical-overview.md) · [When I challenged the agents and when I should have](planning/excerpts/human-steering.md#three-decisions-during-the-hardware-build) · [Board recording](docs/board-demo-2026-10-22.md)
+[Five-minute review](docs/start-here-reviewers.md#five-minute-review) · [Technical overview](docs/technical-overview.md) · [Who did what](planning/excerpts/human-steering.md) · [Board recording](docs/board-demo-2026-10-22.md)
 
 <p align="center">
   <a href="docs/lab.md"><img src="docs/media/icicle-kit-in-enclosure.jpg" width="420" alt="My PolarFire SoC Icicle Kit mounted in its enclosure"></a>
 </p>
-<p align="center"><em>My PolarFire SoC Icicle Kit completed <a href="#what-reached-hardware">95.7 million control iterations in 8.01 hours</a> using replayed synthetic inputs.<br><a href="docs/lab.md#how-a-change-reached-the-board">How a design change crossed four machines</a></em></p>
+<p align="center"><em>My PolarFire SoC Icicle Kit completed <a href="#what-reached-hardware">95.7 million control iterations in 8.01 hours</a> using replayed synthetic inputs.</em></p>
 
 ## Why I built it this way
 
@@ -58,17 +44,15 @@ My objective was to establish the entire development pipeline.
 
 Several of these disciplines were [outside my previous training](docs/method.md#how-i-came-up-to-speed). With an uncertain start date, I couldn’t afford to spend months becoming proficient in each one before moving to the next.
 
-I adopted a **just-in-time learning** approach. I let the agents attempt each stage and focused my own study on the results I couldn’t independently verify.
+I adopted a **just-in-time learning** approach. I let the agents attempt each stage, investigated what they could accomplish and concentrated my own learning where their limitations became apparent or where I couldn’t independently evaluate a result.
 
-On April 1, 2026, a compiler error led Claude to recommend setting aside a convolutional neural network. I’d used the same tools for a similar network in my star tracker project, so [I asked for a second investigation](planning/excerpts/human-steering.md#keep-the-cnn-under-consideration). The build agent changed the final layer and reported a successful compile.
-
-On April 2, [I raised a concern about the chip on my board](planning/excerpts/human-steering.md#board-compatibility). I suspected it was an engineering sample. Claude assured me the production build would work on it. I accepted that answer without a test. On May 18, [programming failed on that exact mismatch](https://github.com/jasonphillip/agent-run-hardware-lab/blob/0c367c5c7c4829b08ed69120a21e097be052b947/workers/polarfire-hybrid-control/libero/reports/2026-05-18-program-failure/fpexpress.log#L22-L31).
+What I needed to learn next depended on what I could no longer confidently verify.
 
 ### Building an agent workflow for unfamiliar hardware
 
-A single design change crossed [four machines](docs/lab.md#how-a-change-reached-the-board). From my MacBook Air, I directed Claude Code and Codex sessions on an NVIDIA DGX Spark. The agents connected over SSH to a Windows workstation to run Microchip’s proprietary tools, including Libero SoC, SmartHLS and the VectorBlox SDK. The workstation programmed the PolarFire SoC Icicle Kit through FlashPro6.
+When I began this work, I couldn’t find an established playbook for taking a project like this from simulation to a programmed PolarFire FPGA using coding agents.
 
-I couldn’t find an established playbook for taking a project like this from simulation to a programmed PolarFire FPGA using coding agents. I was especially concerned about advice that worked for a different chip, tool release or board configuration.
+I was particularly concerned about how reliably general-purpose language models could reason about a less common FPGA architecture and its proprietary toolchain. Advice that worked for another manufacturer’s device, software release or hardware configuration could be entirely wrong for mine.
 
 By August 2025, I had assembled [a notebook containing 22 sources](docs/method.md#grounded-qa-over-vendor-manuals), including Microchip’s documentation, reference designs and deployment examples, to ground the models in the hardware I was actually using.
 
@@ -90,21 +74,13 @@ I kept building.
 
 The original FPGA deliverable called for implementation analysis, timing reports and power estimates. I wanted to establish whether the design could actually be programmed onto a device, execute the trained model and sustain operation independently of my workstation.
 
-On June 15, I [successfully programmed the production PolarFire SoC](workers/polarfire-hybrid-control/libero/reports/2026-06-15-program/program.log) on the [replacement board](workers/polarfire-hybrid-control/libero/reports/2026-06-02-scan/scan.log). The [commit](https://github.com/jasonphillip/agent-run-hardware-lab/commit/55df5d32bf72c7503e5093f776449b3e627bd7c8) said the programming result confirmed that the intended V250 neural accelerator was on the chip.
-
-That conclusion was wrong.
-
-[Inference stalled](https://github.com/jasonphillip/agent-run-hardware-lab/blob/a3a02df8e5462720429769135cba66c194768455/workers/polarfire-hybrid-control/firmware/linux/reports/2026-06-15-bringup/rung_cdef_results_2026-06-15.md?plain=1#L80-L95). On June 16, Claude checked [the generated design and the accelerator’s version register on the board](https://github.com/jasonphillip/agent-run-hardware-lab/blob/c4d9aa67e68329b1300f590116c814d597c1b57e/workers/polarfire-hybrid-control/docs/rung_f_decerr_handoff_2026-06-16.md?plain=1#L226-L238). Both identified a **V500**. We had successfully programmed the wrong design.
-
-[I asked Codex](workers/polarfire-hybrid-control/docs/codex_compaction_handoff_2026-06-16.md#user-intent) to review Claude’s investigation and turn what we learned into [instructions for future agents](workers/polarfire-hybrid-control/docs/agent_ground_truth_contract.md#source-priority). After a rebuild, [the V250 completed inference on all three attempts](https://github.com/jasonphillip/agent-run-hardware-lab/blob/c4d9aa67e68329b1300f590116c814d597c1b57e/workers/polarfire-hybrid-control/docs/rung_f_v250_on_silicon_results_2026-06-16.md?plain=1#L17-L45).
-
-On June 19, four days after I first programmed the production chip, Microchip published its own [SmartHLS coding assistant example using Claude Code](https://github.com/MicrochipTech/fpga-hls-examples/releases/tag/2025.2.1).
+On June 15, I [successfully programmed the production PolarFire SoC](workers/polarfire-hybrid-control/libero/reports/2026-06-15-program/program.log). Four days later, Microchip published its own [SmartHLS coding assistant example using Claude Code](https://github.com/MicrochipTech/fpga-hls-examples/releases/tag/2025.2.1).
 
 On July 2, the controller completed [95.7 million iterations over eight hours](#what-reached-hardware) using replayed synthetic inputs. A separate hardware counter recorded exactly three accepted writes per iteration across [every measured interval](docs/reproduce-evidence.md#check-the-july-2-run).
 
 That established sustained execution on physical hardware. Live sensing and navigation performance remain open questions.
 
-Anthropic used session transcripts to study how people direct Claude Code. [What can we learn when we can also check the result on hardware?](docs/method.md#research-relevance-and-limitations)
+This repository preserves the path to that result, including the mistaken assumptions, failed implementations, flawed experiments and changes I made to how the agents operated.
 
 ## When a successful build was wrong
 
@@ -162,14 +138,12 @@ I archived the older run, added the final reports and reran the audit. [Five of 
 
 In an [October follow-up](docs/engineering-decisions.md#5-test-the-claim-checker), I tested the critics on 30 report claims and 30 deliberately altered claims. Acceptance required unanimous support.
 
-| Reviewers | Claims accepted | Unsupported by answer key | Deliberately altered claims accepted | No verdict |
-|---|---:|---:|---:|---:|
-| Two | 36 | 27 | **16 of 30** | 24 |
-| Three | 16 | 10 | **4 of 30** | 35 |
+| Local reviewers | Claims accepted | Accepted but unsupported by the key | No verdict |
+|---|---:|---:|---:|
+| Two critics | 36 | 27 | 24 |
+| Three critics | 16 | 10 | 35 |
 
-With three reviewers, 12 fewer altered claims passed and 11 more claims received no verdict. The unsupported totals include the [deliberately altered claims](orchestrator/tvw/audits/claim-eval/labels_constructed.csv) that each panel accepted. For the original claims, the three models that supplied the answer key agreed on only 14 of 30.
-
-I use the critics to flag things to investigate. For numerical results, I want a calculation someone else can run.
+Even the three-critic panel accepted four deliberately altered claims. The reference key had limits too. Three model labelers agreed on only 14 of the 30 original claims. I use the critics to flag things to investigate. For numerical results, I want a calculation someone else can run.
 
 ![Build, index, verify. Agents produce code, reports and measurements. Two local critics check claims against retrieved project records. A failed check sends the claim back for up to two repair attempts.](docs/media/verification-system-2026-12-02.png)
 
@@ -177,11 +151,11 @@ I use the critics to flag things to investigate. For numerical results, I want a
 
 ## What agents could decide on their own
 
-The [June 15 investigation](https://github.com/jasonphillip/agent-run-hardware-lab/blob/a3a02df8e5462720429769135cba66c194768455/workers/polarfire-hybrid-control/firmware/linux/reports/2026-06-15-bringup/rung_cdef_results_2026-06-15.md?plain=1#L80-L95) recorded 196,247 reads of the accelerator’s control register. Every read showed `START`. The report assumed the V250 was present and suggested that its clock had stopped or the core was stuck in reset.
+In June, inference stalled on the board. The software expected a V250 accelerator. The project notes said V250. Claude checked the generated design and read the board’s version register. Both showed **V500**. After a rebuild, the board reported V250 and [inference completed three times out of three](workers/polarfire-hybrid-control/docs/rung_f_v250_on_silicon_results_2026-06-16.md).
 
-The [matching bitstream digest](https://github.com/jasonphillip/agent-run-hardware-lab/blob/c4d9aa67e68329b1300f590116c814d597c1b57e/workers/polarfire-hybrid-control/docs/rung_f_decerr_handoff_2026-06-16.md?plain=1#L256-L258) told us the board had received the image we built. To identify the accelerator inside that image, Claude checked the version register. It read `0x10010100` (V500). After the rebuild, [both the boot monitor and Linux reported `0x20000000` (V250)](workers/polarfire-hybrid-control/docs/rung_f_v250_on_silicon_results_2026-06-16.md#1-v250-ip-swap-took-on-silicon--confirmed).
+[I asked Codex](workers/polarfire-hybrid-control/docs/codex_compaction_handoff_2026-06-16.md#user-intent) to examine how the parallel Claude session was investigating the problem. I wanted the next session to keep working without waiting for me to relay every step.
 
-I wanted the next session to investigate a failure without waiting for me to relay every step. The [operating rules](workers/polarfire-hybrid-control/docs/agent_ground_truth_contract.md) let an agent inspect the board and run bounded tests on its own. Reprogramming the board required my approval. Before recording a cause as confirmed, an agent had to state a prediction, show the raw result and say what could still disprove it.
+The resulting [operating rules](workers/polarfire-hybrid-control/docs/agent_ground_truth_contract.md) let an agent inspect the board and run bounded tests on its own. Reprogramming the board required my approval. Before recording a cause as confirmed, an agent had to state a prediction, show the raw result and say what could still disprove it.
 
 One question we could settle without reprogramming anything was whether the output limit explained the neural network’s modest benefit. In a [5,000-example test](docs/engineering-decisions.md#7-test-whether-the-output-limit-explained-the-error), widening the limit by 25% cut the share of outputs exceeding it from 7.38% to 0.20%. The reduction in mean absolute error barely moved, from 4.90% to 4.95%.
 
